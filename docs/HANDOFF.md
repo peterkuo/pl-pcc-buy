@@ -42,3 +42,11 @@
 
 - **GH 發布員接手**：單線執行 `gh repo create`、推送 `main`、啟用 GitHub Pages、並於 `directory-queue` 登記 `data-region="PL"`。
 - **未來轉正式版（摘除 `Beta`）**：補齊全 18 語 UI（`locales.js`）並依 `PERSONA-QA.md` 完成假人實測。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T16:53:59.408Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/pl-pcc-buy（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/pl-pcc-buy/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs pl-pcc-buy --sync --queue` 投遞至 `webApps` 待合批收錄。
