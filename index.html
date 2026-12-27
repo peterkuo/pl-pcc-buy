@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="PL">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="pl-pcc-buy — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Poland secondary-market property PCC 2% tax (with First Home 0% exemption check), statutory maximum Taksa Notarialna (+23% VAT), and Księga Wieczysta court fees offline calculator.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="pl-pcc-buy">
-  <meta property="og:description" content="pl-pcc-buy — a simple offline counter for phones, tablets and desktops.">
-  <title>pl-pcc-buy</title>
+  <meta property="og:title" content="PL Property PCC &amp; Notary">
+  <meta property="og:description" content="Calculate Poland secondary market 2% PCC (or 0% First Home exemption), 2026 Taksa Notarialna (+23% VAT), and KW court fees offline.">
+  <title>PL Property PCC &amp; Notary</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -25,28 +26,293 @@
 </head>
 <body>
   <main>
-    <header>
-      <strong dir="ltr">pl-pcc-buy</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">PL Property PCC &amp; Notary</strong>
+          <span class="region-badge" data-text="regionBadge" dir="ltr">PL · Poland</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Legal Basis" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
+
+    <aside id="lawExpiryBanner" class="law-banner" role="status" hidden>
+      <svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 9v5"/>
+        <circle cx="12" cy="17.2" r=".8" fill="currentColor"/>
+      </svg>
+      <span data-text="lawExpiryWarn">Notice: Law reference period (2025–2026) has passed review date — verify rates against latest official MF/KAS &amp; Ministry of Justice announcements.</span>
+    </aside>
+
+    <section id="mobileSummaryBar" class="mobile-summary" aria-live="polite">
+      <div class="ms-top">
+        <span class="ms-label" data-text="heroLabel">Estimated Closing Costs</span>
+        <span id="msStatusPill" class="status-pill">2% PCC applies</span>
+      </div>
+      <div class="ms-mid">
+        <strong id="msTotal" class="num" dir="ltr">0,00 zł</strong>
+        <span id="msPct" class="ms-pct num" dir="ltr">0.00%</span>
+      </div>
+      <div class="ms-sub num" dir="ltr">
+        <span><span data-text="tilePcc">PCC Tax</span>: <strong id="msPcc">0 zł</strong></span>
+        <span><span data-text="tileNotary">Notary + 23% VAT</span>: <strong id="msNotary">0 zł</strong></span>
+        <span><span data-text="tileCourt">Court &amp; KW</span>: <strong id="msCourt">0 zł</strong></span>
+      </div>
     </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Calculator</button>
+      <button id="tabBreakdown" type="button" role="tab" aria-selected="false" aria-controls="panelBreakdown" data-text="tabBreakdown">Breakdown &amp; Print</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelCalc" class="panel is-active" aria-labelledby="tabCalc">
+        <div class="card controls-card">
+          <div class="field">
+            <div class="field-head">
+              <label for="priceInput" class="label" data-text="priceLabel">Property market price (PLN)</label>
+              <small id="priceHint" class="hint-inline" data-text="priceHint">Secondary market purchase price per notarial deed</small>
+            </div>
+            <div class="price-box">
+              <input id="priceInput" type="text" inputmode="decimal" autocomplete="off" size="1" value="650000" dir="ltr">
+              <span class="unit-tag" dir="ltr">PLN</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Preset prices">
+              <button type="button" class="preset-btn num" data-preset="400000" data-text="preset400k">400k</button>
+              <button type="button" class="preset-btn num" data-preset="650000" data-text="preset650k">650k</button>
+              <button type="button" class="preset-btn num" data-preset="900000" data-text="preset900k">900k</button>
+              <button type="button" class="preset-btn num" data-preset="1200000" data-text="preset1m2">1.2M</button>
+              <button type="button" class="preset-btn num" data-preset="2000000" data-text="preset2m">2M</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="pccStatusLabel">PCC 2% vs First Home 0% Exemption</span>
+            <div class="seg-2" role="group">
+              <button id="pccStandardBtn" type="button" class="seg-btn" aria-pressed="true">
+                <strong data-text="pccStandardBtn">Standard 2% PCC</strong>
+                <small data-text="pccStandardSub">Not my first home</small>
+              </button>
+              <button id="pccFirstHomeBtn" type="button" class="seg-btn" aria-pressed="false">
+                <strong data-text="pccFirstHomeBtn">First Home 0% PCC</strong>
+                <small data-text="pccFirstHomeSub">Art. 9 pt 17 exemption</small>
+              </button>
+            </div>
+            <p class="field-note" data-text="firstHomeCheckNote">Eligibility: never owned a residential unit, house, or co-op ownership right (except ≤50% inherited share).</p>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="financingLabel">Financing method</span>
+            <div class="seg-2" role="group">
+              <button id="finCashBtn" type="button" class="seg-btn" aria-pressed="false">
+                <strong data-text="finCashBtn">Cash purchase</strong>
+                <small data-text="finCashSub">Ownership KW entry only</small>
+              </button>
+              <button id="finMortgageBtn" type="button" class="seg-btn" aria-pressed="true">
+                <strong data-text="finMortgageBtn">Mortgage credit</strong>
+                <small data-text="finMortgageSub">+200 zł KW · +19 zł PCC&#8209;3</small>
+              </button>
+            </div>
+          </div>
+
+          <details id="advancedBox" class="adv-details">
+            <summary data-text="advancedSummary">Notary &amp; KW Options (Optional · 2026 Rates)</summary>
+            <div class="adv-body">
+              <div id="coBuyerField" class="field" hidden>
+                <div class="field-head">
+                  <label for="coBuyerShareInput" class="label" data-text="coBuyerShareLabel">First-home exempt buyer share (%)</label>
+                  <small class="hint-inline" data-text="coBuyerShareHint">100% if all buyers qualify; e.g. 50% if one co-buyer owned property before.</small>
+                </div>
+                <div class="price-box">
+                  <input id="coBuyerShareInput" type="number" inputmode="numeric" min="1" max="100" step="1" size="1" value="100" dir="ltr">
+                  <span class="unit-tag" dir="ltr">%</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label" data-text="propTypeLabel">Property type (Taksa § 6)</span>
+                <div class="seg-2" role="group">
+                  <button id="propResBtn" type="button" class="seg-btn compact" aria-pressed="true" data-text="propResBtn">Residential (1/2 max rate)</button>
+                  <button id="propOtherBtn" type="button" class="seg-btn compact" aria-pressed="false" data-text="propOtherBtn">Land / Commercial (100%)</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label" data-text="notaryRateLabel">Notary fee vs statutory max</span>
+                <div class="seg-3" role="group">
+                  <button type="button" class="rate-btn num" data-rate="100" aria-pressed="true" data-text="notaryRate100">100% Max</button>
+                  <button type="button" class="rate-btn num" data-rate="75" aria-pressed="false" data-text="notaryRate75">75%</button>
+                  <button type="button" class="rate-btn num" data-rate="50" aria-pressed="false" data-text="notaryRate50">50%</button>
+                </div>
+              </div>
+
+              <div class="grid-2-inputs">
+                <label class="field">
+                  <span class="label" data-text="extractCopiesLabel">Extracts (wypisy) copies</span>
+                  <input id="extractCopiesInput" type="number" inputmode="numeric" min="0" max="15" step="1" size="1" value="3" dir="ltr">
+                </label>
+                <label class="field">
+                  <span class="label" data-text="extractPagesLabel">Pages per extract</span>
+                  <input id="extractPagesInput" type="number" inputmode="numeric" min="1" max="50" step="1" size="1" value="6" dir="ltr">
+                </label>
+              </div>
+
+              <label class="check-row">
+                <input id="kwNotaryCheck" type="checkbox" checked>
+                <span data-text="kwNotaryCheck">Include notary KW filing fee (§ 15c: 300 zł + 23% VAT)</span>
+              </label>
+
+              <label class="check-row">
+                <input id="newKwCheck" type="checkbox">
+                <span data-text="newKwCheck">Establish new Księga Wieczysta (+100 zł court fee)</span>
+              </label>
+            </div>
+          </details>
+
+          <div class="calc-footer-actions">
+            <button id="loadSampleBtn" type="button" class="btn-ghost" data-text="loadSampleBtn">Sample 650k</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelBreakdown" class="panel" aria-labelledby="tabBreakdown">
+        <div class="print-only-header">
+          <h1 data-text="printHeaderTitle">Poland Secondary-Market Closing Cost Estimate</h1>
+          <p id="printHeaderMeta"></p>
+        </div>
+
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">Estimated Closing Costs</span>
+            <span id="statusBadge" class="status-pill">2% PCC applies</span>
+          </div>
+          <div class="hero-metric">
+            <output id="heroTotal" dir="ltr">0,00 zł</output>
+            <span id="heroPct" class="hero-pct num" dir="ltr">0.00% of price</span>
+          </div>
+          <p id="heroSub" class="hero-sub num"></p>
+
+          <div class="summary-tiles">
+            <div class="tile">
+              <span data-text="tilePcc">PCC Tax</span>
+              <strong id="tilePccVal" class="num" dir="ltr">0,00 zł</strong>
+            </div>
+            <div class="tile">
+              <span data-text="tileNotary">Notary + 23% VAT</span>
+              <strong id="tileNotaryVal" class="num" dir="ltr">0,00 zł</strong>
+            </div>
+            <div class="tile">
+              <span data-text="tileCourt">Court &amp; KW</span>
+              <strong id="tileCourtVal" class="num" dir="ltr">0,00 zł</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card breakdown-card">
+          <h2 class="card-title" data-text="bdTitle">Itemized Cost Breakdown</h2>
+          <div class="table-wrap">
+            <table class="bd-table">
+              <thead>
+                <tr>
+                  <th data-text="bdColItem">Cost item</th>
+                  <th class="num" data-text="bdColNet">Net / Base</th>
+                  <th class="num" data-text="bdColVat">23% VAT</th>
+                  <th class="num" data-text="bdColGross">Payable</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody" class="num"></tbody>
+              <tfoot class="num">
+                <tr class="total-row">
+                  <th data-text="rowTotal">Total Closing Costs</th>
+                  <td id="footNet" dir="ltr">0,00 zł</td>
+                  <td id="footVat" dir="ltr">0,00 zł</td>
+                  <td id="footGross" dir="ltr">0,00 zł</td>
+                </tr>
+                <tr class="grand-row">
+                  <th colspan="3" data-text="rowGrandTotal">Total Purchase + Closing Costs</th>
+                  <td id="footGrand" dir="ltr">0,00 zł</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="compare-box">
+            <span class="compare-title" data-text="compareTitle">First Home 0% vs Standard 2% Comparison</span>
+            <div class="compare-grid num">
+              <div>
+                <small data-text="compareWith0">With First Home 0%</small>
+                <strong id="cmpZeroVal" dir="ltr">0,00 zł</strong>
+              </div>
+              <div>
+                <small data-text="compareWith2">With Standard 2%</small>
+                <strong id="cmpTwoVal" dir="ltr">0,00 zł</strong>
+              </div>
+              <div class="cmp-save">
+                <small data-text="compareDiff">Savings on PCC</small>
+                <strong id="cmpSaveVal" dir="ltr">0,00 zł</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary" data-role="share">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
+              </svg>
+              <span data-text="shareBtn">Share</span>
+            </button>
+            <button id="copyBtn" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copySummary">Copy</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V2h12v7"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span data-text="printPdf">Print / A4</span>
+            </button>
+          </div>
+
+          <p id="disclaimerMain" class="disclaimer" data-text="disclaimerMain"></p>
+        </div>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+
     <div class="lang-row">
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="guideTitle">Poland Secondary Market Legal Basis (2025–2026)</h3>
+      <p data-text-html="guideSec1"></p>
+      <p data-text-html="guideSec2"></p>
+      <p data-text-html="guideSec3"></p>
+      <p class="disclaimer" data-text="disclaimerMain"></p>
+    </section>
+
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -68,6 +334,7 @@
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
@@ -77,6 +344,10 @@
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
 </body>
 </html>
