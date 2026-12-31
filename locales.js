@@ -118,7 +118,8 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "shareApp": "Share this app"
   },
   "pl": {
     "name": "Polski",
@@ -236,7 +237,8 @@ const messages = {
     "checking": "Sprawdzanie…",
     "latest": "Masz najnowszą wersję.",
     "updated": "Aktualizacja zapisana. Zastosuje się przy kolejnym otwarciu.",
-    "updateFailed": "Aktualizacja nie powiodła się. Spróbuj ponownie online."
+    "updateFailed": "Aktualizacja nie powiodła się. Spróbuj ponownie online.",
+    "shareApp": "Udostępnij tę aplikację"
   }
 };
 
