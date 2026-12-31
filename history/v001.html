@@ -1,0 +1,2304 @@
+<!doctype html>
+<html lang="en" data-region="PL">
+<head>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Poland secondary-market property PCC 2% tax (with First Home 0% exemption check), statutory maximum Taksa Notarialna (+23% VAT), and Księga Wieczysta court fees offline calculator.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL Property PCC &amp; Notary">
+  <meta property="og:description" content="Calculate Poland secondary market 2% PCC (or 0% First Home exemption), 2026 Taksa Notarialna (+23% VAT), and KW court fees offline.">
+  <title>PL Property PCC &amp; Notary</title>
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #efede4;
+  --ink: #243028;
+  --muted: #556359;
+  --accent: #2f5746;
+  --accent-hover: #244537;
+  --accent-soft: #e6eee9;
+  --warn: #8a5410;
+  --warn-bg: #fbf2e1;
+  --warn-line: #e4c98e;
+  --line: #dad7cd;
+  --soft: #ebe8dd;
+  --radius: 14px;
+  --tap-min: 44px;
+  --top-gap: 12px;
+  font: 100%/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(10px, 1.8svh, 16px); }
+}
+@media (max-width: 600px) {
+  :root { --top-gap: 8px; }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 8px; }
+}
+
+* { box-sizing: border-box; }
+@media screen {
+  [hidden] { display: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 70rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.title-row strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.region-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  flex: none;
+}
+
+.ver-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  user-select: text;
+  -webkit-user-select: text;
+  font-variant-numeric: tabular-nums;
+}
+
+.beta-tag { font-weight: 500; }
+.byline { opacity: 0.86; }
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, input[type="number"], input[type="text"], #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: 11px;
+  touch-action: manipulation;
+}
+
+button, select, #offline {
+  border: 1px solid transparent;
+  background: var(--soft);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:active { filter: brightness(0.93); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#help {
+  padding: 0 14px;
+  font-weight: 700;
+  flex: none;
+}
+
+.law-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.inline-ico {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mobile-summary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.ms-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.ms-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ms-mid {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ms-mid strong {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ms-pct {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ms-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.ms-sub strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 13px;
+}
+
+.tabs button {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.panel {
+  display: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
+.panel.is-active {
+  display: grid;
+}
+
+@media (min-width: 861px) {
+  .mobile-summary, .tabs { display: none; }
+  .workspace {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: start;
+  }
+  .panel { display: grid; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  min-width: 0;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hint-inline {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.field-note {
+  margin: 0;
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.price-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding-inline-end: 12px;
+}
+
+.price-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.price-box input {
+  width: 0;
+  flex: 1 1 0%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 9px 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.unit-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  flex: none;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-btn {
+  flex: 1 1 0;
+  min-width: 50px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.preset-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.seg-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seg-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 10px;
+  min-height: 52px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: start;
+}
+
+.seg-btn.compact {
+  align-items: center;
+  text-align: center;
+  min-height: 44px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.seg-btn strong {
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.seg-btn small {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.seg-btn[aria-pressed="true"], .rate-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.seg-btn[aria-pressed="true"] small {
+  color: #e6eee9;
+}
+
+.rate-btn {
+  min-height: 44px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.adv-details {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.adv-details summary {
+  padding: 8px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.adv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.grid-2-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grid-2-inputs input {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.calc-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.hero-card { gap: 5px; padding: 10px 14px; }
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.status-pill.is-exempt {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.hero-metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#heroTotal {
+  font-size: clamp(1.65rem, 3.2vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-pct {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.summary-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.tile {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+}
+
+.tile span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.tile strong {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+
+.bd-table th, .bd-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.bd-table th.num, .bd-table td.num, .bd-table tfoot td {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.bd-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom-width: 1.5px;
+}
+
+.bd-table .total-row th, .bd-table .total-row td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--ink);
+  background: var(--bg);
+}
+
+.bd-table .grand-row th, .bd-table .grand-row td {
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 0;
+}
+
+.compare-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 6px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+}
+
+.compare-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.compare-grid small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.compare-grid strong {
+  font-size: 0.88rem;
+}
+
+.cmp-save strong {
+  color: var(--accent);
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+
+.btn-ico {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.print-only-header { display: none; }
+
+@media (max-width: 860px) {
+  .hero-card { display: none; }
+}
+
+@media (max-width: 520px) {
+  .summary-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .compare-grid strong { font-size: 0.8rem; }
+  .action-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .action-row button { padding: 8px 6px; font-size: 0.8rem; }
+}
+
+@media (max-width: 350px) {
+  .seg-2 { grid-template-columns: 1fr; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .action-row { grid-template-columns: 1fr; }
+}
+
+/* Dialog, language selector, install & version history */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d294d; }
+.dialog-head {
+  position: sticky;
+  top: -20px;
+  z-index: 2;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0 8px;
+  margin-top: -10px;
+  border-bottom: 1px solid var(--line);
+}
+h2 { margin: 0; }
+h3 { margin: 1rem 0 0.25rem; font-size: 1rem; }
+p { margin-top: 0.25rem; }
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.lang-row label { font-weight: 600; flex: none; }
+.lang-row #language { flex: 1 1 auto; min-width: min(8rem, 100%); max-width: 100%; }
+
+.help-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: 0.92rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; margin-top: 12px; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.94rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.94rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--soft); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+#pastVersions a:active { opacity: 0.72; }
+
+#toast {
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  max-width: min(92vw, 26rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+#toast:not(:popover-open):not(.show) { display: none; }
+#toast:popover-open, #toast.show { opacity: 1; }
+#toast.has-action { pointer-events: auto; }
+#undoBtn[hidden] { display: none; }
+#undoBtn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  [hidden] { display: none !important; }
+  body { padding: 0; background: #fff; color: #000; display: block; }
+  main { width: 100%; max-width: none; display: block; }
+  .topbar, .mobile-summary, .tabs, #panelCalc, .action-row, dialog, #toast { display: none !important; }
+  #panelBreakdown { display: block !important; }
+  .hero-card { display: grid !important; }
+  .print-only-header { display: block; margin-bottom: 12px; border-bottom: 1.5px solid #243028; padding-bottom: 8px; }
+  .print-only-header h1 { margin: 0 0 4px; font-size: 16pt; }
+  .print-only-header p { margin: 0; font-size: 10pt; color: #444; }
+  .card { border-color: #bbb; break-inside: avoid; margin-bottom: 10px; background: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">PL Property PCC &amp; Notary</strong>
+          <span class="region-badge" data-text="regionBadge" dir="ltr">PL · Poland</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Legal Basis" aria-haspopup="dialog">?</button>
+    </header>
+
+    <aside id="lawExpiryBanner" class="law-banner" role="status" hidden>
+      <svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 9v5"/>
+        <circle cx="12" cy="17.2" r=".8" fill="currentColor"/>
+      </svg>
+      <span data-text="lawExpiryWarn">Notice: Law reference period (2025–2026) has passed review date — verify rates against latest official MF/KAS &amp; Ministry of Justice announcements.</span>
+    </aside>
+
+    <section id="mobileSummaryBar" class="mobile-summary" aria-live="polite">
+      <div class="ms-top">
+        <span class="ms-label" data-text="heroLabel">Estimated Closing Costs</span>
+        <span id="msStatusPill" class="status-pill">2% PCC applies</span>
+      </div>
+      <div class="ms-mid">
+        <strong id="msTotal" class="num" dir="ltr">0,00 zł</strong>
+        <span id="msPct" class="ms-pct num" dir="ltr">0.00%</span>
+      </div>
+      <div class="ms-sub num" dir="ltr">
+        <span><span data-text="tilePcc">PCC Tax</span>: <strong id="msPcc">0 zł</strong></span>
+        <span><span data-text="tileNotary">Notary + 23% VAT</span>: <strong id="msNotary">0 zł</strong></span>
+        <span><span data-text="tileCourt">Court &amp; KW</span>: <strong id="msCourt">0 zł</strong></span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Calculator</button>
+      <button id="tabBreakdown" type="button" role="tab" aria-selected="false" aria-controls="panelBreakdown" data-text="tabBreakdown">Breakdown &amp; Print</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelCalc" class="panel is-active" aria-labelledby="tabCalc">
+        <div class="card controls-card">
+          <div class="field">
+            <div class="field-head">
+              <label for="priceInput" class="label" data-text="priceLabel">Property market price (PLN)</label>
+              <small id="priceHint" class="hint-inline" data-text="priceHint">Secondary market purchase price per notarial deed</small>
+            </div>
+            <div class="price-box">
+              <input id="priceInput" type="text" inputmode="decimal" autocomplete="off" size="1" value="650000" dir="ltr">
+              <span class="unit-tag" dir="ltr">PLN</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Preset prices">
+              <button type="button" class="preset-btn num" data-preset="400000" data-text="preset400k">400k</button>
+              <button type="button" class="preset-btn num" data-preset="650000" data-text="preset650k">650k</button>
+              <button type="button" class="preset-btn num" data-preset="900000" data-text="preset900k">900k</button>
+              <button type="button" class="preset-btn num" data-preset="1200000" data-text="preset1m2">1.2M</button>
+              <button type="button" class="preset-btn num" data-preset="2000000" data-text="preset2m">2M</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="pccStatusLabel">PCC 2% vs First Home 0% Exemption</span>
+            <div class="seg-2" role="group">
+              <button id="pccStandardBtn" type="button" class="seg-btn" aria-pressed="true">
+                <strong data-text="pccStandardBtn">Standard 2% PCC</strong>
+                <small data-text="pccStandardSub">Not my first home</small>
+              </button>
+              <button id="pccFirstHomeBtn" type="button" class="seg-btn" aria-pressed="false">
+                <strong data-text="pccFirstHomeBtn">First Home 0% PCC</strong>
+                <small data-text="pccFirstHomeSub">Art. 9 pt 17 exemption</small>
+              </button>
+            </div>
+            <p class="field-note" data-text="firstHomeCheckNote">Eligibility: never owned a residential unit, house, or co-op ownership right (except ≤50% inherited share).</p>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="financingLabel">Financing method</span>
+            <div class="seg-2" role="group">
+              <button id="finCashBtn" type="button" class="seg-btn" aria-pressed="false">
+                <strong data-text="finCashBtn">Cash purchase</strong>
+                <small data-text="finCashSub">Ownership KW entry only</small>
+              </button>
+              <button id="finMortgageBtn" type="button" class="seg-btn" aria-pressed="true">
+                <strong data-text="finMortgageBtn">Mortgage credit</strong>
+                <small data-text="finMortgageSub">+200 zł KW · +19 zł PCC&#8209;3</small>
+              </button>
+            </div>
+          </div>
+
+          <details id="advancedBox" class="adv-details">
+            <summary data-text="advancedSummary">Notary &amp; KW Options (Optional · 2026 Rates)</summary>
+            <div class="adv-body">
+              <div id="coBuyerField" class="field" hidden>
+                <div class="field-head">
+                  <label for="coBuyerShareInput" class="label" data-text="coBuyerShareLabel">First-home exempt buyer share (%)</label>
+                  <small class="hint-inline" data-text="coBuyerShareHint">100% if all buyers qualify; e.g. 50% if one co-buyer owned property before.</small>
+                </div>
+                <div class="price-box">
+                  <input id="coBuyerShareInput" type="number" inputmode="numeric" min="1" max="100" step="1" size="1" value="100" dir="ltr">
+                  <span class="unit-tag" dir="ltr">%</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label" data-text="propTypeLabel">Property type (Taksa § 6)</span>
+                <div class="seg-2" role="group">
+                  <button id="propResBtn" type="button" class="seg-btn compact" aria-pressed="true" data-text="propResBtn">Residential (1/2 max rate)</button>
+                  <button id="propOtherBtn" type="button" class="seg-btn compact" aria-pressed="false" data-text="propOtherBtn">Land / Commercial (100%)</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label" data-text="notaryRateLabel">Notary fee vs statutory max</span>
+                <div class="seg-3" role="group">
+                  <button type="button" class="rate-btn num" data-rate="100" aria-pressed="true" data-text="notaryRate100">100% Max</button>
+                  <button type="button" class="rate-btn num" data-rate="75" aria-pressed="false" data-text="notaryRate75">75%</button>
+                  <button type="button" class="rate-btn num" data-rate="50" aria-pressed="false" data-text="notaryRate50">50%</button>
+                </div>
+              </div>
+
+              <div class="grid-2-inputs">
+                <label class="field">
+                  <span class="label" data-text="extractCopiesLabel">Extracts (wypisy) copies</span>
+                  <input id="extractCopiesInput" type="number" inputmode="numeric" min="0" max="15" step="1" size="1" value="3" dir="ltr">
+                </label>
+                <label class="field">
+                  <span class="label" data-text="extractPagesLabel">Pages per extract</span>
+                  <input id="extractPagesInput" type="number" inputmode="numeric" min="1" max="50" step="1" size="1" value="6" dir="ltr">
+                </label>
+              </div>
+
+              <label class="check-row">
+                <input id="kwNotaryCheck" type="checkbox" checked>
+                <span data-text="kwNotaryCheck">Include notary KW filing fee (§ 15c: 300 zł + 23% VAT)</span>
+              </label>
+
+              <label class="check-row">
+                <input id="newKwCheck" type="checkbox">
+                <span data-text="newKwCheck">Establish new Księga Wieczysta (+100 zł court fee)</span>
+              </label>
+            </div>
+          </details>
+
+          <div class="calc-footer-actions">
+            <button id="loadSampleBtn" type="button" class="btn-ghost" data-text="loadSampleBtn">Sample 650k</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelBreakdown" class="panel" aria-labelledby="tabBreakdown">
+        <div class="print-only-header">
+          <h1 data-text="printHeaderTitle">Poland Secondary-Market Closing Cost Estimate</h1>
+          <p id="printHeaderMeta"></p>
+        </div>
+
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">Estimated Closing Costs</span>
+            <span id="statusBadge" class="status-pill">2% PCC applies</span>
+          </div>
+          <div class="hero-metric">
+            <output id="heroTotal" dir="ltr">0,00 zł</output>
+            <span id="heroPct" class="hero-pct num" dir="ltr">0.00% of price</span>
+          </div>
+          <p id="heroSub" class="hero-sub num"></p>
+
+          <div class="summary-tiles">
+            <div class="tile">
+              <span data-text="tilePcc">PCC Tax</span>
+              <strong id="tilePccVal" class="num" dir="ltr">0,00 zł</strong>
+            </div>
+            <div class="tile">
+              <span data-text="tileNotary">Notary + 23% VAT</span>
+              <strong id="tileNotaryVal" class="num" dir="ltr">0,00 zł</strong>
+            </div>
+            <div class="tile">
+              <span data-text="tileCourt">Court &amp; KW</span>
+              <strong id="tileCourtVal" class="num" dir="ltr">0,00 zł</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card breakdown-card">
+          <h2 class="card-title" data-text="bdTitle">Itemized Cost Breakdown</h2>
+          <div class="table-wrap">
+            <table class="bd-table">
+              <thead>
+                <tr>
+                  <th data-text="bdColItem">Cost item</th>
+                  <th class="num" data-text="bdColNet">Net / Base</th>
+                  <th class="num" data-text="bdColVat">23% VAT</th>
+                  <th class="num" data-text="bdColGross">Payable</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody" class="num"></tbody>
+              <tfoot class="num">
+                <tr class="total-row">
+                  <th data-text="rowTotal">Total Closing Costs</th>
+                  <td id="footNet" dir="ltr">0,00 zł</td>
+                  <td id="footVat" dir="ltr">0,00 zł</td>
+                  <td id="footGross" dir="ltr">0,00 zł</td>
+                </tr>
+                <tr class="grand-row">
+                  <th colspan="3" data-text="rowGrandTotal">Total Purchase + Closing Costs</th>
+                  <td id="footGrand" dir="ltr">0,00 zł</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="compare-box">
+            <span class="compare-title" data-text="compareTitle">First Home 0% vs Standard 2% Comparison</span>
+            <div class="compare-grid num">
+              <div>
+                <small data-text="compareWith0">With First Home 0%</small>
+                <strong id="cmpZeroVal" dir="ltr">0,00 zł</strong>
+              </div>
+              <div>
+                <small data-text="compareWith2">With Standard 2%</small>
+                <strong id="cmpTwoVal" dir="ltr">0,00 zł</strong>
+              </div>
+              <div class="cmp-save">
+                <small data-text="compareDiff">Savings on PCC</small>
+                <strong id="cmpSaveVal" dir="ltr">0,00 zł</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary" data-role="share">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
+              </svg>
+              <span data-text="shareBtn">Share</span>
+            </button>
+            <button id="copyBtn" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copySummary">Copy</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V2h12v7"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span data-text="printPdf">Print / A4</span>
+            </button>
+          </div>
+
+          <p id="disclaimerMain" class="disclaimer" data-text="disclaimerMain"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <section class="help-section">
+      <h3 data-text="guideTitle">Poland Secondary Market Legal Basis (2025–2026)</h3>
+      <p data-text-html="guideSec1"></p>
+      <p data-text-html="guideSec2"></p>
+      <p data-text-html="guideSec3"></p>
+      <p class="disclaimer" data-text="disclaimerMain"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pl-pcc-buy&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// (A) Region-locked PL tool (Beta): full UI in Polish (pl) and English (en); other primary languages fall back to en.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "PL Property PCC & Notary",
+    "regionBadge": "PL · Poland",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Legal Basis",
+    "close": "Close",
+    "lawExpiryWarn": "Notice: Law reference period (2025–2026) has passed review date — verify rates against latest official MF/KAS & Ministry of Justice announcements.",
+    "tabCalc": "Calculator",
+    "tabBreakdown": "Breakdown & Print",
+    "priceLabel": "Property market price (PLN)",
+    "priceHint": "Secondary market purchase price per notarial deed",
+    "preset400k": "400k",
+    "preset650k": "650k",
+    "preset900k": "900k",
+    "preset1m2": "1.2M",
+    "preset2m": "2M",
+    "pccStatusLabel": "PCC 2% vs First Home 0% Exemption",
+    "pccStandardBtn": "Standard 2% PCC",
+    "pccStandardSub": "Not my first home",
+    "pccFirstHomeBtn": "First Home 0% PCC",
+    "pccFirstHomeSub": "Art. 9 pt 17 exemption",
+    "firstHomeCheckNote": "Eligibility: never owned a residential unit, house, or co-op ownership right (except ≤50% inherited share).",
+    "financingLabel": "Financing method",
+    "finCashBtn": "Cash purchase",
+    "finCashSub": "Ownership KW entry only",
+    "finMortgageBtn": "Mortgage credit",
+    "finMortgageSub": "+200 zł KW · +19 zł PCC\u20113",
+    "advancedSummary": "Notary & KW Options (Optional · 2026 Rates)",
+    "coBuyerShareLabel": "First-home exempt buyer share (%)",
+    "coBuyerShareHint": "100% if all buyers qualify; e.g. 50% if one co-buyer owned property before.",
+    "propTypeLabel": "Property type (Taksa § 6)",
+    "propResBtn": "Residential (1/2 max rate)",
+    "propOtherBtn": "Land / Commercial (100%)",
+    "notaryRateLabel": "Notary fee vs statutory max",
+    "notaryRate100": "100% Max",
+    "notaryRate75": "75%",
+    "notaryRate50": "50%",
+    "kwNotaryCheck": "Include notary KW filing fee (§ 15c: 300 zł + 23% VAT)",
+    "newKwCheck": "Establish new Księga Wieczysta (+100 zł court fee)",
+    "extractCopiesLabel": "Extracts (wypisy) copies",
+    "extractPagesLabel": "Pages per extract",
+    "heroLabel": "Estimated Closing Costs",
+    "heroSub": "Total budget with price: {total}",
+    "heroPctPill": "{pct}% of price",
+    "savingsBadge": "Saves {amount} with 0% First Home",
+    "standardBadge": "2% PCC applies",
+    "partialBadge": "Partial 0% ({share}% exempt)",
+    "tilePcc": "PCC Tax",
+    "tileNotary": "Notary + 23% VAT",
+    "tileCourt": "Court & KW",
+    "bdTitle": "Itemized Cost Breakdown",
+    "bdColItem": "Cost item",
+    "bdColNet": "Net / Base",
+    "bdColVat": "23% VAT",
+    "bdColGross": "Payable",
+    "rowPcc": "PCC property tax ({rate})",
+    "rowTaksa": "Notarial fee (Taksa § 3 / § 6)",
+    "rowKwNotary": "Notary KW application (§ 15c)",
+    "rowExtracts": "Notarial extracts ({copies} × {pages} pp., § 12)",
+    "rowCourtOwn": "Court: ownership entry (KW art. 42)",
+    "rowCourtMort": "Court: mortgage entry (KW art. 42)",
+    "rowNewKw": "Court: open new KW (art. 44)",
+    "rowPccMort": "PCC-3 mortgage tax (art. 7)",
+    "rowTotal": "Total Closing Costs",
+    "rowGrandTotal": "Total Purchase + Closing Costs",
+    "compareTitle": "First Home 0% vs Standard 2% Comparison",
+    "compareWith0": "With First Home 0%",
+    "compareWith2": "With Standard 2%",
+    "compareDiff": "Savings on PCC",
+    "shareBtn": "Share",
+    "copySummary": "Copy",
+    "printPdf": "Print / A4",
+    "resetBtn": "Reset",
+    "loadSampleBtn": "Sample 650k",
+    "undo": "Undo",
+    "toastReset": "Reset to defaults.",
+    "toastSample": "Loaded 650,000 zł sample.",
+    "toastRestored": "Previous inputs restored.",
+    "toastCopied": "Breakdown copied to clipboard.",
+    "toastShared": "Summary shared.",
+    "toastShareCopied": "Summary & link copied.",
+    "toastShareFailed": "Unable to copy. Please copy the URL manually.",
+    "toastPrint": "Print dialog opened (save as A4 PDF).",
+    "printHeaderTitle": "Poland Secondary-Market Closing Cost Estimate",
+    "printHeaderMeta": "Price: {price} · PCC: {pccMode} · Financing: {finMode}",
+    "disclaimerMain": "For calculation reference only — not formal legal or tax advice. Based on Polish 2025–2026 rules (PCC Act & Rozp. MS Dz.U. 2026 poz. 1370; KAS & Ministry of Justice). Verify exact fees with your notary.",
+    "guideTitle": "Poland Secondary Market Legal Basis (2025–2026)",
+    "guideSec1": "<strong>PCC 2% & First Home 0% (Art. 9 pt 17 PCC Act):</strong> Secondary-market buyers normally pay 2% PCC rounded to full PLN. Individuals buying their first residential unit or house (never owned one before, except ≤50% inherited share) are exempt (0%). Co-buyers qualify proportionally to their share.",
+    "guideSec2": "<strong>Statutory Maximum Taksa Notarialna (Dz.U. 2026 poz. 1370, eff. 05.11.2026):</strong> Progressive brackets up to 25,000 zł net cap, halved (1/2) for residential sales (§ 6), plus up to 300 zł net for KW court filing (§ 15c) and degressive extracts (12/10/8 zł/page, § 12). All notary fees carry 23% VAT and may be negotiated lower.",
+    "guideSec3": "<strong>Court Registry Fees (VAT-exempt):</strong> 200 zł for ownership entry in Księga Wieczysta, +200 zł for mortgage entry +19 zł PCC-3 mortgage tax (when using a mortgage), and +100 zł if opening a new KW. All data stays 100% offline in your browser.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  },
+  "pl": {
+    "name": "Polski",
+    "appTitle": "Kalkulator PCC i Notariusza",
+    "regionBadge": "PL · Polska",
+    "language": "Język",
+    "auto": "Automatycznie",
+    "help": "Pomoc i podstawa prawna",
+    "close": "Zamknij",
+    "lawExpiryWarn": "Uwaga: Okres odniesienia przepisów (2025–2026) minął — sprawdź aktualne stawki w komunikatach MF/KAS i Ministerstwa Sprawiedliwości.",
+    "tabCalc": "Kalkulator",
+    "tabBreakdown": "Kosztorys i druk",
+    "priceLabel": "Cena rynkowa nieruchomości (PLN)",
+    "priceHint": "Wartość z rynku wtórnego do aktu notarialnego",
+    "preset400k": "400 tys.",
+    "preset650k": "650 tys.",
+    "preset900k": "900 tys.",
+    "preset1m2": "1,2 mln",
+    "preset2m": "2 mln",
+    "pccStatusLabel": "Podatek PCC 2% a zwolnienie 0% na pierwsze mieszkanie",
+    "pccStandardBtn": "Standardowy PCC 2%",
+    "pccStandardSub": "Kolejna nieruchomość",
+    "pccFirstHomeBtn": "Pierwsze mieszkanie 0%",
+    "pccFirstHomeSub": "Ulga z art. 9 pkt 17",
+    "firstHomeCheckNote": "Warunek: brak wcześniejszej własności lokalu, domu lub spółdzielczego prawa (z wyjątkiem ≤50% ze spadku).",
+    "financingLabel": "Finansowanie zakupu",
+    "finCashBtn": "Gotówka",
+    "finCashSub": "Sam wpis własności KW",
+    "finMortgageBtn": "Kredyt hipoteczny",
+    "finMortgageSub": "+200 zł KW · +19 zł PCC\u20113",
+    "advancedSummary": "Opcje notariusza i KW (opcjonalnie · stawki 2026)",
+    "coBuyerShareLabel": "Udział kupującego z ulgą 0% (%)",
+    "coBuyerShareHint": "100%, jeśli wszyscy spełniają warunek; np. 50%, gdy jeden współwłaściciel miał już mieszkanie.",
+    "propTypeLabel": "Typ nieruchomości (Taksa § 6)",
+    "propResBtn": "Mieszkanie / dom (1/2 stawki)",
+    "propOtherBtn": "Działka / lokal użytkowy (100%)",
+    "notaryRateLabel": "Stawka notariusza vs maks.",
+    "notaryRate100": "100% maks.",
+    "notaryRate75": "75%",
+    "notaryRate50": "50%",
+    "kwNotaryCheck": "Wniosek wieczystoksięgowy notariusza (§ 15c: 300 zł + 23% VAT)",
+    "newKwCheck": "Założenie nowej księgi wieczystej (+100 zł sąd)",
+    "extractCopiesLabel": "Liczba wypisów aktu",
+    "extractPagesLabel": "Stron w jednym wypisie",
+    "heroLabel": "Szacowane koszty okołotransakcyjne",
+    "heroSub": "Łączny budżet z ceną: {total}",
+    "heroPctPill": "{pct}% ceny",
+    "savingsBadge": "Oszczędzasz {amount} dzięki uldze 0%",
+    "standardBadge": "Naliczony PCC 2%",
+    "partialBadge": "Częściowa ulga 0% ({share}% udziału)",
+    "tilePcc": "Podatek PCC",
+    "tileNotary": "Notariusz + 23% VAT",
+    "tileCourt": "Sąd i KW",
+    "bdTitle": "Szczegółowy kosztorys zakupu",
+    "bdColItem": "Pozycja",
+    "bdColNet": "Netto / Baza",
+    "bdColVat": "VAT 23%",
+    "bdColGross": "Do zapłaty",
+    "rowPcc": "Podatek PCC ({rate})",
+    "rowTaksa": "Taksa notarialna (§ 3 / § 6)",
+    "rowKwNotary": "Wniosek o wpis w KW (§ 15c)",
+    "rowExtracts": "Wypisy aktu ({copies} × {pages} str., § 12)",
+    "rowCourtOwn": "Sąd: wpis własności (KW art. 42)",
+    "rowCourtMort": "Sąd: wpis hipoteki (KW art. 42)",
+    "rowNewKw": "Sąd: założenie KW (art. 44)",
+    "rowPccMort": "PCC-3 od hipoteki (art. 7)",
+    "rowTotal": "Razem koszty dodatkowe",
+    "rowGrandTotal": "Łącznie cena + koszty zakupu",
+    "compareTitle": "Porównanie: Pierwsze mieszkanie 0% vs Standard 2%",
+    "compareWith0": "Z ulgą 0% PCC",
+    "compareWith2": "Bez ulgi (2% PCC)",
+    "compareDiff": "Oszczędność na PCC",
+    "shareBtn": "Udostępnij",
+    "copySummary": "Kopiuj",
+    "printPdf": "Drukuj / A4",
+    "resetBtn": "Resetuj",
+    "loadSampleBtn": "Przykład 650 tys.",
+    "undo": "Cofnij",
+    "toastReset": "Przywrócono ustawienia domyślne.",
+    "toastSample": "Wczytano przykład 650 000 zł.",
+    "toastRestored": "Przywrócono poprzednie dane.",
+    "toastCopied": "Skopiowano kosztorys do schowka.",
+    "toastShared": "Udostępniono podsumowanie.",
+    "toastShareCopied": "Skopiowano kosztorys i link.",
+    "toastShareFailed": "Nie udało się skopiować. Skopiuj adres ręcznie.",
+    "toastPrint": "Otwarto okno druku (zapisz jako PDF A4).",
+    "printHeaderTitle": "Kosztorys zakupu nieruchomości (Polska · rynek wtórny)",
+    "printHeaderMeta": "Cena: {price} · PCC: {pccMode} · Finansowanie: {finMode}",
+    "disclaimerMain": "Wyłącznie do szacunkowej kalkulacji — nie stanowi porady prawnej ani podatkowej. Podstawa: przepisy PL 2025–2026 (ustawa o PCC, rozp. MS Dz.U. 2026 poz. 1370; KAS i Ministerstwo Sprawiedliwości). Ostateczne opłaty potwierdź u notariusza.",
+    "guideTitle": "Podstawa prawna w Polsce (2025–2026)",
+    "guideSec1": "<strong>Podatek PCC 2% i ulga 0% (art. 9 pkt 17 ustawy o PCC):</strong> Na rynku wtórnym standardowy podatek wynosi 2% (zaokrąglane do pełnych złotych). Kupujący pierwsze mieszkanie lub dom (brak wcześniejszej własności poza udziałem ≤50% ze spadku) płaci 0%. Przy współwłasności ulga działa proporcjonalnie do udziału.",
+    "guideSec2": "<strong>Maksymalna taksa notarialna (Dz.U. 2026 poz. 1370, od 05.11.2026):</strong> Progi z limitem 25 000 zł netto, połowa stawki (1/2) dla lokali i domów mieszkalnych (§ 6), do 300 zł netto za wniosek KW (§ 15c) oraz wypisy degresywne (12/10/8 zł za stronę, § 12). Do wynagrodzenia notariusza dolicza się 23% VAT (stawki maksymalne podlegają negocjacji).",
+    "guideSec3": "<strong>Opłaty sądowe (zwolnione z VAT):</strong> 200 zł za wpis własności w księdze wieczystej, +200 zł za wpis hipoteki i 19 zł PCC-3 przy kredycie hipotecznym oraz +100 zł przy zakładaniu nowej KW. Wszystkie obliczenia działają w 100% lokalnie bez wysyłania danych.",
+    "pastTitle": "Historia wersji",
+    "pastCurrent": "Aktualna wersja",
+    "pastHint": "Otwórz wybraną wersję w nowej karcie z osobnymi ustawieniami lub pobierz plik HTML. Obecna aplikacja pozostanie bez zmian.",
+    "openPast": "Otwórz",
+    "savePast": "Pobierz",
+    "pastAll": "Pokaż wszystkie wersje",
+    "pastLoading": "Ładowanie…",
+    "pastEmpty": "Brak starszych wersji.",
+    "pastUnavailable": "Połącz się z internetem i otwórz historię ponownie.",
+    "installApple": "W Safari dotknij Udostępnij → Do ekranu początkowego → Dodaj.",
+    "installAndroid": "W Chrome otwórz menu ⋮, wybierz Zainstaluj lub Dodaj do ekranu głównego i postępuj zgodnie ze wskazówkami.",
+    "download": "Pobierz wersję offline HTML",
+    "browserUpdates": "Przeglądarka sprawdza aktualizacje przy każdym otwarciu strony.",
+    "updates": "Aby zaktualizować zainstalowaną aplikację, wybierz „Sprawdź i zainstaluj aktualizacje”. Nowa wersja włączy się przy kolejnym otwarciu.",
+    "downloadHelp": "Zapisz bieżącą wersję jako plik HTML offline. Pobranie nie aktualizuje zainstalowanej aplikacji.",
+    "fixedVersion": "Plik HTML nigdy nie aktualizuje się sam, nawet online. Pobierz go ponownie, aby uzyskać nowszą wersję.",
+    "author": "TaiOne brzmi jak Tajwan. Jeśli te małe narzędzia ułatwią Ci dzień, mam nadzieję, że przybliżą Ci też Tajwan.",
+    "feedback": "Zgłoś błąd / sugestię / pomysł",
+    "moreApps": "Więcej aplikacji TaiOne ↗",
+    "moreAppsAria": "Więcej aplikacji TaiOne (otwiera się w nowej karcie)",
+    "checkUpdate": "Sprawdź i zainstaluj aktualizacje",
+    "checking": "Sprawdzanie…",
+    "latest": "Masz najnowszą wersję.",
+    "updated": "Aktualizacja zapisana. Zastosuje się przy kolejnym otwarciu.",
+    "updateFailed": "Aktualizacja nie powiodła się. Spróbuj ponownie online."
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Poland secondary market PCC 2% tax (with First Home 0% exemption, art. 9 pkt 17)
+// + statutory maximum Taksa Notarialna (Dz.U. 2026 poz. 1370, eff. 2026-11-05)
+// + 23% VAT + Księga Wieczysta court registry fees (Ustawa o kosztach sądowych).
+// All monetary math is performed in integer grosze (1 PLN = 100 gr).
+
+const LAW_META = Object.freeze({
+  region: 'PL',
+  taxYear: '2025-2026',
+  effectiveFrom: '2026-11-05',
+  reviewDue: '2027-01-01',
+  authority: 'Ministerstwo Sprawiedliwości & Krajowa Administracja Skarbowa (KAS)',
+  officialUrl: 'https://www.podatki.gov.pl/pcc-sd/pcc/'
+});
+
+const MAX_PRICE_GROSZE = 100_000_000_000; // 1,000,000,000 PLN
+const DEFAULT_PRICE_PLN = 650000;
+const VAT_NUM = 23;
+const VAT_DEN = 100;
+const KW_NOTARY_FEE_GROSZE = 30000; // § 15c Rozp. MS (Dz.U. 2026 poz. 1370): 300 PLN net max
+const COURT_OWNERSHIP_FEE_GROSZE = 20000; // art. 42 ust. 1: 200 PLN
+const COURT_MORTGAGE_FEE_GROSZE = 20000; // art. 42 ust. 1: 200 PLN
+const COURT_NEW_KW_FEE_GROSZE = 10000; // art. 44 ust. 1 pkt 1: 100 PLN
+const PCC_MORTGAGE_TAX_GROSZE = 1900; // art. 7 ust. 1 pkt 7 lit. b PCC: 19 PLN
+const TAKSA_GENERAL_CAP_GROSZE = 2_500_000; // 25,000 PLN net max (Dz.U. 2026 poz. 1370)
+
+function toUtcDayStamp(dateInput) {
+  if (dateInput instanceof Date) {
+    if (Number.isNaN(dateInput.getTime())) return null;
+    return Date.UTC(dateInput.getUTCFullYear(), dateInput.getUTCMonth(), dateInput.getUTCDate());
+  }
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateInput || '').trim());
+  if (!m) return null;
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function isLawReviewDue(now = new Date()) {
+  const nowDay = toUtcDayStamp(now);
+  const dueDay = toUtcDayStamp(LAW_META.reviewDue);
+  if (nowDay === null || dueDay === null) return false;
+  return nowDay > dueDay;
+}
+
+function clampInt(val, min, max, fallback) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+
+function parsePriceToGrosze(raw, fallbackGrosze = DEFAULT_PRICE_PLN * 100) {
+  if (typeof raw === 'number') {
+    if (!Number.isFinite(raw)) return fallbackGrosze;
+    return clampInt(Math.round(raw * 100), 0, MAX_PRICE_GROSZE, fallbackGrosze);
+  }
+  let s = String(raw ?? '').replace(/[\s\u00A0]+/g, '').replace(/[^\d.,-]/g, '');
+  if (!s || s === '.' || s === ',' || s === '-') return 0;
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) {
+    s = s.replaceAll(',', '');
+  } else if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
+    s = s.replaceAll('.', '').replace(',', '.');
+  } else if (s.includes(',') && s.includes('.')) {
+    const lastComma = s.lastIndexOf(',');
+    const lastDot = s.lastIndexOf('.');
+    if (lastComma > lastDot) s = s.replaceAll('.', '').replace(',', '.');
+    else s = s.replaceAll(',', '');
+  } else if (s.includes(',')) {
+    const parts = s.split(',');
+    if (parts.length > 2) s = s.replaceAll(',', '');
+    else s = s.replace(',', '.');
+  } else if (s.split('.').length > 2) {
+    s = s.replaceAll('.', '');
+  }
+  const n = Number(s);
+  if (!Number.isFinite(n)) return fallbackGrosze;
+  return clampInt(Math.round(n * 100), 0, MAX_PRICE_GROSZE, fallbackGrosze);
+}
+
+function normalizeConfig(input = {}) {
+  const priceGrosze = Number.isInteger(input.priceGrosze)
+    ? clampInt(input.priceGrosze, 0, MAX_PRICE_GROSZE, DEFAULT_PRICE_PLN * 100)
+    : parsePriceToGrosze(input.pricePln ?? DEFAULT_PRICE_PLN, DEFAULT_PRICE_PLN * 100);
+
+  const firstHome = Boolean(input.firstHome);
+  const coBuyerSharePct = clampInt(input.coBuyerSharePct, 1, 100, 100);
+  const hasMortgage = Boolean(input.hasMortgage);
+  const residentialHalf = input.residentialHalf === undefined ? true : Boolean(input.residentialHalf);
+  const notaryDiscountPct = clampInt(input.notaryDiscountPct, 10, 100, 100);
+  const includeKwNotaryFee = input.includeKwNotaryFee === undefined ? true : Boolean(input.includeKwNotaryFee);
+  const extractCopies = clampInt(input.extractCopies, 0, 15, 3);
+  const extractPages = clampInt(input.extractPages, 1, 50, 6);
+  const newKw = Boolean(input.newKw);
+
+  return {
+    priceGrosze,
+    firstHome,
+    coBuyerSharePct,
+    hasMortgage,
+    residentialHalf,
+    notaryDiscountPct,
+    includeKwNotaryFee,
+    extractCopies,
+    extractPages,
+    newKw
+  };
+}
+
+// § 3 Rozporządzenie MS w sprawie maksymalnych stawek taksy notarialnej (Dz.U. 2026 poz. 1370)
+function calcBaseTaksaGrosze(priceGrosze) {
+  const p = clampInt(priceGrosze, 0, MAX_PRICE_GROSZE, 0);
+  if (p <= 0) return 0;
+  let base = 0;
+  if (p <= 300_000) {
+    base = 10_000; // 100 PLN
+  } else if (p <= 1_000_000) {
+    base = 10_000 + Math.round(((p - 300_000) * 3) / 100);
+  } else if (p <= 3_000_000) {
+    base = 31_000 + Math.round(((p - 1_000_000) * 2) / 100);
+  } else if (p <= 6_000_000) {
+    base = 71_000 + Math.round((p - 3_000_000) / 100);
+  } else if (p <= 100_000_000) {
+    base = 101_000 + Math.round(((p - 6_000_000) * 4) / 1000);
+  } else if (p <= 200_000_000) {
+    base = 477_000 + Math.round(((p - 100_000_000) * 2) / 1000);
+  } else if (p <= 500_000_000) {
+    base = 677_000 + Math.round(((p - 200_000_000) * 25) / 10000);
+  } else {
+    base = 1_427_000 + Math.round(((p - 500_000_000) * 15) / 10000);
+  }
+  return Math.min(TAKSA_GENERAL_CAP_GROSZE, base);
+}
+
+// § 12 ust. 1 (Dz.U. 2026 poz. 1370): degressive per-copy rate (1-10: 12 PLN, 11-20: 10 PLN, 21+: 8 PLN)
+function calcExtractsNetGrosze(copies, pages) {
+  if (copies <= 0 || pages <= 0) return 0;
+  const p1 = Math.min(pages, 10);
+  const p2 = Math.min(Math.max(pages - 10, 0), 10);
+  const p3 = Math.max(pages - 20, 0);
+  const perCopy = p1 * 1200 + p2 * 1000 + p3 * 800;
+  return copies * perCopy;
+}
+
+// Polish tax rounding (art. 63 § 1 Ordynacja podatkowa): round to nearest full PLN (50 gr rounds up).
+function roundToFullPlnGrosze(grosze) {
+  return Math.round(grosze / 100) * 100;
+}
+
+function calcPccGrosze(priceGrosze, firstHome, coBuyerSharePct) {
+  const p = clampInt(priceGrosze, 0, MAX_PRICE_GROSZE, 0);
+  if (p <= 0) return { standardPccGrosze: 0, pccGrosze: 0, pccSavingsGrosze: 0, taxableSharePct: 100 };
+  const standardPccGrosze = roundToFullPlnGrosze(Math.round((p * 2) / 100));
+  if (!firstHome) {
+    return {
+      standardPccGrosze,
+      pccGrosze: standardPccGrosze,
+      pccSavingsGrosze: 0,
+      taxableSharePct: 100
+    };
+  }
+  const exemptShare = clampInt(coBuyerSharePct, 1, 100, 100);
+  const taxableSharePct = 100 - exemptShare;
+  if (taxableSharePct === 0) {
+    return {
+      standardPccGrosze,
+      pccGrosze: 0,
+      pccSavingsGrosze: standardPccGrosze,
+      taxableSharePct: 0
+    };
+  }
+  const taxableBase = Math.round((p * taxableSharePct) / 100);
+  const pccGrosze = roundToFullPlnGrosze(Math.round((taxableBase * 2) / 100));
+  const pccSavingsGrosze = Math.max(0, standardPccGrosze - pccGrosze);
+  return { standardPccGrosze, pccGrosze, pccSavingsGrosze, taxableSharePct };
+}
+
+function evaluatePurchase(input = {}) {
+  const cfg = normalizeConfig(input);
+  const p = cfg.priceGrosze;
+  const pcc = calcPccGrosze(p, cfg.firstHome, cfg.coBuyerSharePct);
+
+  const baseTaksaNetGrosze = calcBaseTaksaGrosze(p);
+  const residentialTaksaNetGrosze = cfg.residentialHalf
+    ? Math.round(baseTaksaNetGrosze / 2)
+    : baseTaksaNetGrosze;
+  const taksaNetGrosze = p > 0
+    ? Math.round((residentialTaksaNetGrosze * cfg.notaryDiscountPct) / 100)
+    : 0;
+  const taksaVatGrosze = Math.round((taksaNetGrosze * VAT_NUM) / VAT_DEN);
+  const taksaGrossGrosze = taksaNetGrosze + taksaVatGrosze;
+
+  const kwNotaryNetGrosze = p > 0 && cfg.includeKwNotaryFee ? KW_NOTARY_FEE_GROSZE : 0;
+  const kwNotaryVatGrosze = Math.round((kwNotaryNetGrosze * VAT_NUM) / VAT_DEN);
+  const kwNotaryGrossGrosze = kwNotaryNetGrosze + kwNotaryVatGrosze;
+
+  const extractsNetGrosze = p > 0 ? calcExtractsNetGrosze(cfg.extractCopies, cfg.extractPages) : 0;
+  const extractsVatGrosze = Math.round((extractsNetGrosze * VAT_NUM) / VAT_DEN);
+  const extractsGrossGrosze = extractsNetGrosze + extractsVatGrosze;
+
+  const totalNotaryNetGrosze = taksaNetGrosze + kwNotaryNetGrosze + extractsNetGrosze;
+  const totalNotaryVatGrosze = taksaVatGrosze + kwNotaryVatGrosze + extractsVatGrosze;
+  const totalNotaryGrossGrosze = totalNotaryNetGrosze + totalNotaryVatGrosze;
+
+  const courtOwnershipGrosze = p > 0 ? COURT_OWNERSHIP_FEE_GROSZE : 0;
+  const courtMortgageGrosze = p > 0 && cfg.hasMortgage ? COURT_MORTGAGE_FEE_GROSZE : 0;
+  const courtNewKwGrosze = p > 0 && cfg.newKw ? COURT_NEW_KW_FEE_GROSZE : 0;
+  const pccMortgageGrosze = p > 0 && cfg.hasMortgage ? PCC_MORTGAGE_TAX_GROSZE : 0;
+  const totalCourtAndStampGrosze = courtOwnershipGrosze + courtMortgageGrosze + courtNewKwGrosze + pccMortgageGrosze;
+
+  const totalClosingGrosze = pcc.pccGrosze + totalNotaryGrossGrosze + totalCourtAndStampGrosze;
+  const totalWithPropertyGrosze = p + totalClosingGrosze;
+  const effectiveCostPct = p > 0 ? (totalClosingGrosze / p) * 100 : 0;
+
+  return {
+    config: cfg,
+    pcc,
+    notary: {
+      baseTaksaNetGrosze,
+      taksaNetGrosze,
+      taksaVatGrosze,
+      taksaGrossGrosze,
+      kwNotaryNetGrosze,
+      kwNotaryVatGrosze,
+      kwNotaryGrossGrosze,
+      extractsNetGrosze,
+      extractsVatGrosze,
+      extractsGrossGrosze,
+      totalNotaryNetGrosze,
+      totalNotaryVatGrosze,
+      totalNotaryGrossGrosze
+    },
+    court: {
+      courtOwnershipGrosze,
+      courtMortgageGrosze,
+      courtNewKwGrosze,
+      pccMortgageGrosze,
+      totalCourtAndStampGrosze
+    },
+    totalClosingGrosze,
+    totalWithPropertyGrosze,
+    effectiveCostPct
+  };
+}
+
+function encodeShareHash(cfg) {
+  const c = normalizeConfig(cfg);
+  const params = new URLSearchParams();
+  params.set('p', String(Math.round(c.priceGrosze / 100)));
+  if (c.firstHome) params.set('fh', '1');
+  if (c.firstHome && c.coBuyerSharePct !== 100) params.set('sh', String(c.coBuyerSharePct));
+  if (c.hasMortgage) params.set('mg', '1');
+  if (!c.residentialHalf) params.set('res', '0');
+  if (c.notaryDiscountPct !== 100) params.set('nd', String(c.notaryDiscountPct));
+  if (!c.includeKwNotaryFee) params.set('kwf', '0');
+  if (c.extractCopies !== 3) params.set('ec', String(c.extractCopies));
+  if (c.extractPages !== 6) params.set('ep', String(c.extractPages));
+  if (c.newKw) params.set('nkw', '1');
+  return '#' + params.toString();
+}
+
+function decodeShareHash(hashStr) {
+  const raw = String(hashStr || '').replace(/^#/, '');
+  if (!raw || !raw.includes('=')) return null;
+  const params = new URLSearchParams(raw);
+  if (!params.has('p')) return null;
+  return normalizeConfig({
+    pricePln: params.get('p'),
+    firstHome: params.get('fh') === '1',
+    coBuyerSharePct: params.get('sh') ?? 100,
+    hasMortgage: params.get('mg') === '1',
+    residentialHalf: params.get('res') !== '0',
+    notaryDiscountPct: params.get('nd') ?? 100,
+    includeKwNotaryFee: params.get('kwf') !== '0',
+    extractCopies: params.get('ec') ?? 3,
+    extractPages: params.get('ep') ?? 6,
+    newKw: params.get('nkw') === '1'
+  });
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    LAW_META,
+    MAX_PRICE_GROSZE,
+    DEFAULT_PRICE_PLN,
+    KW_NOTARY_FEE_GROSZE,
+    COURT_OWNERSHIP_FEE_GROSZE,
+    COURT_MORTGAGE_FEE_GROSZE,
+    COURT_NEW_KW_FEE_GROSZE,
+    PCC_MORTGAGE_TAX_GROSZE,
+    TAKSA_GENERAL_CAP_GROSZE,
+    toUtcDayStamp,
+    isLawReviewDue,
+    parsePriceToGrosze,
+    normalizeConfig,
+    calcBaseTaksaGrosze,
+    calcExtractsNetGrosze,
+    roundToFullPlnGrosze,
+    calcPccGrosze,
+    evaluatePurchase,
+    encodeShareHash,
+    decodeShareHash
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const langStorageKey = 'pl-pcc-buy.language';
+const stateStorageKey = 'pl-pcc-buy.state';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+let toastTimer = 0;
+let undoHandler = null;
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  undoHandler = null;
+  if (!toast) return;
+  toast.classList.remove('show', 'has-action');
+  if (undoBtn) undoBtn.hidden = true;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+function showToast(message, durationMs = 1900, onUndo = null) {
+  if (!toast || !toastText) return;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  undoHandler = typeof onUndo === 'function' ? onUndo : null;
+  if (undoBtn) undoBtn.hidden = !undoHandler;
+  toast.classList.toggle('has-action', Boolean(undoHandler));
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(hideToast, undoHandler ? 4200 : durationMs);
+}
+
+if (undoBtn) {
+  undoBtn.onclick = () => {
+    const fn = undoHandler;
+    hideToast();
+    if (fn) fn();
+  };
+}
+
+function setFormattedStrong(node, text) {
+  node.textContent = '';
+  const parts = String(text ?? '').split(/(<strong>[\s\S]*?<\/strong>)/g);
+  for (const part of parts) {
+    if (part.startsWith('<strong>') && part.endsWith('</strong>')) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(8, -9);
+      node.append(strong);
+    } else if (part) {
+      node.append(document.createTextNode(part));
+    }
+  }
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:pl-pcc-buy:v001:' + langStorageKey)); } catch {}
+if (el('version')) el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function loadInitialState() {
+  const fromHash = decodeShareHash(location.hash);
+  if (fromHash) return fromHash;
+  try {
+    const raw = localStorage.getItem('archive:pl-pcc-buy:v001:' + stateStorageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') return normalizeConfig(parsed);
+    }
+  } catch {}
+  return normalizeConfig({ pricePln: DEFAULT_PRICE_PLN, firstHome: false, hasMortgage: true });
+}
+
+let state = loadInitialState();
+
+function persistState() {
+  try {
+    localStorage.setItem('archive:pl-pcc-buy:v001:' + stateStorageKey, JSON.stringify(state));
+  } catch {}
+}
+
+function formatPln(grosze, lang = currentLang()) {
+  const val = grosze / 100;
+  const loc = lang === 'pl' ? 'pl-PL' : 'en-GB';
+  try {
+    return new Intl.NumberFormat(loc, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(val) + ' zł';
+  } catch {
+    return val.toFixed(2) + ' zł';
+  }
+}
+
+function formatPlnCompact(grosze, lang = currentLang()) {
+  const val = grosze / 100;
+  const hasDec = grosze % 100 !== 0;
+  const loc = lang === 'pl' ? 'pl-PL' : 'en-GB';
+  try {
+    return new Intl.NumberFormat(loc, {
+      minimumFractionDigits: hasDec ? 2 : 0,
+      maximumFractionDigits: 2
+    }).format(val) + ' zł';
+  } catch {
+    return (hasDec ? val.toFixed(2) : String(Math.round(val))) + ' zł';
+  }
+}
+
+function formatPct(pct, lang = currentLang()) {
+  const loc = lang === 'pl' ? 'pl-PL' : 'en-GB';
+  try {
+    return new Intl.NumberFormat(loc, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(pct);
+  } catch {
+    return pct.toFixed(2);
+  }
+}
+
+function makeRow(labelText, netGrosze, vatGrosze, grossGrosze) {
+  const tr = document.createElement('tr');
+  const th = document.createElement('th');
+  th.textContent = labelText;
+  const tdNet = document.createElement('td');
+  tdNet.className = 'num';
+  tdNet.dir = 'ltr';
+  tdNet.textContent = formatPln(netGrosze);
+  const tdVat = document.createElement('td');
+  tdVat.className = 'num';
+  tdVat.dir = 'ltr';
+  tdVat.textContent = vatGrosze > 0 ? formatPln(vatGrosze) : '—';
+  const tdGross = document.createElement('td');
+  tdGross.className = 'num';
+  tdGross.dir = 'ltr';
+  tdGross.textContent = formatPln(grossGrosze);
+  tr.append(th, tdNet, tdVat, tdGross);
+  return tr;
+}
+
+function render() {
+  const lang = currentLang();
+  const t = messages[lang];
+  const res = evaluatePurchase(state);
+  const c = res.config;
+
+  // Law expiry check (R130)
+  const expiryBanner = el('lawExpiryBanner');
+  if (expiryBanner) expiryBanner.hidden = !isLawReviewDue();
+
+  // Sync control states
+  const pricePln = Math.round(c.priceGrosze / 100);
+  const priceInput = el('priceInput');
+  if (priceInput && document.activeElement !== priceInput) {
+    priceInput.value = c.priceGrosze % 100 === 0 ? String(pricePln) : (c.priceGrosze / 100).toFixed(2);
+  }
+
+  for (const btn of document.querySelectorAll('.preset-btn')) {
+    const presetVal = Number(btn.dataset.preset) * 100;
+    btn.setAttribute('aria-pressed', String(c.priceGrosze === presetVal));
+  }
+
+  el('pccStandardBtn').setAttribute('aria-pressed', String(!c.firstHome));
+  el('pccFirstHomeBtn').setAttribute('aria-pressed', String(c.firstHome));
+  el('coBuyerField').hidden = !c.firstHome;
+  const shareInput = el('coBuyerShareInput');
+  if (shareInput && document.activeElement !== shareInput) {
+    shareInput.value = String(c.coBuyerSharePct);
+  }
+
+  el('finCashBtn').setAttribute('aria-pressed', String(!c.hasMortgage));
+  el('finMortgageBtn').setAttribute('aria-pressed', String(c.hasMortgage));
+
+  el('propResBtn').setAttribute('aria-pressed', String(c.residentialHalf));
+  el('propOtherBtn').setAttribute('aria-pressed', String(!c.residentialHalf));
+
+  for (const btn of document.querySelectorAll('.rate-btn')) {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.rate) === c.notaryDiscountPct));
+  }
+
+  const copiesInput = el('extractCopiesInput');
+  if (copiesInput && document.activeElement !== copiesInput) copiesInput.value = String(c.extractCopies);
+  const pagesInput = el('extractPagesInput');
+  if (pagesInput && document.activeElement !== pagesInput) pagesInput.value = String(c.extractPages);
+  el('kwNotaryCheck').checked = c.includeKwNotaryFee;
+  el('newKwCheck').checked = c.newKw;
+
+  // Status badge text
+  let badgeText = t.standardBadge;
+  const isExemptBadge = c.firstHome && res.pcc.pccSavingsGrosze > 0;
+  if (c.firstHome) {
+    badgeText = c.coBuyerSharePct < 100
+      ? t.partialBadge.replace('{share}', String(c.coBuyerSharePct))
+      : t.savingsBadge.replace('{amount}', formatPlnCompact(res.pcc.pccSavingsGrosze, lang));
+  }
+
+  const statusBadge = el('statusBadge');
+  statusBadge.textContent = badgeText;
+  statusBadge.classList.toggle('is-exempt', isExemptBadge);
+  const msStatusPill = el('msStatusPill');
+  msStatusPill.textContent = badgeText;
+  msStatusPill.classList.toggle('is-exempt', isExemptBadge);
+
+  // Hero & mobile summary bar
+  const totalFormatted = formatPln(res.totalClosingGrosze, lang);
+  const pctFormatted = formatPct(res.effectiveCostPct, lang);
+  el('heroTotal').textContent = totalFormatted;
+  el('heroPct').textContent = t.heroPctPill.replace('{pct}', pctFormatted);
+  el('heroSub').textContent = t.heroSub.replace('{total}', formatPln(res.totalWithPropertyGrosze, lang));
+
+  el('msTotal').textContent = totalFormatted;
+  el('msPct').textContent = pctFormatted + '%';
+  el('msPcc').textContent = formatPlnCompact(res.pcc.pccGrosze, lang);
+  el('msNotary').textContent = formatPlnCompact(res.notary.totalNotaryGrossGrosze, lang);
+  el('msCourt').textContent = formatPlnCompact(res.court.totalCourtAndStampGrosze, lang);
+
+  el('tilePccVal').textContent = formatPln(res.pcc.pccGrosze, lang);
+  el('tileNotaryVal').textContent = formatPln(res.notary.totalNotaryGrossGrosze, lang);
+  el('tileCourtVal').textContent = formatPln(res.court.totalCourtAndStampGrosze, lang);
+
+  // Print header meta
+  const pccModeStr = c.firstHome ? t.pccFirstHomeBtn : t.pccStandardBtn;
+  const finModeStr = c.hasMortgage ? t.finMortgageBtn : t.finCashBtn;
+  el('printHeaderMeta').textContent = t.printHeaderMeta
+    .replace('{price}', formatPln(c.priceGrosze, lang))
+    .replace('{pccMode}', pccModeStr)
+    .replace('{finMode}', finModeStr);
+
+  // Itemized breakdown table
+  const tbody = el('breakdownBody');
+  tbody.textContent = '';
+
+  const pccRateLabel = !c.firstHome ? '2%' : (c.coBuyerSharePct === 100 ? '0%' : `2% × ${100 - c.coBuyerSharePct}%`);
+  tbody.append(makeRow(t.rowPcc.replace('{rate}', pccRateLabel), res.pcc.pccGrosze, 0, res.pcc.pccGrosze));
+  tbody.append(makeRow(t.rowTaksa, res.notary.taksaNetGrosze, res.notary.taksaVatGrosze, res.notary.taksaGrossGrosze));
+  if (c.includeKwNotaryFee) {
+    tbody.append(makeRow(t.rowKwNotary, res.notary.kwNotaryNetGrosze, res.notary.kwNotaryVatGrosze, res.notary.kwNotaryGrossGrosze));
+  }
+  if (c.extractCopies > 0) {
+    const extLabel = t.rowExtracts.replace('{copies}', String(c.extractCopies)).replace('{pages}', String(c.extractPages));
+    tbody.append(makeRow(extLabel, res.notary.extractsNetGrosze, res.notary.extractsVatGrosze, res.notary.extractsGrossGrosze));
+  }
+  tbody.append(makeRow(t.rowCourtOwn, res.court.courtOwnershipGrosze, 0, res.court.courtOwnershipGrosze));
+  if (c.hasMortgage) {
+    tbody.append(makeRow(t.rowCourtMort, res.court.courtMortgageGrosze, 0, res.court.courtMortgageGrosze));
+    tbody.append(makeRow(t.rowPccMort, res.court.pccMortgageGrosze, 0, res.court.pccMortgageGrosze));
+  }
+  if (c.newKw) {
+    tbody.append(makeRow(t.rowNewKw, res.court.courtNewKwGrosze, 0, res.court.courtNewKwGrosze));
+  }
+
+  const totalNet = res.pcc.pccGrosze + res.notary.totalNotaryNetGrosze + res.court.totalCourtAndStampGrosze;
+  el('footNet').textContent = formatPln(totalNet, lang);
+  el('footVat').textContent = formatPln(res.notary.totalNotaryVatGrosze, lang);
+  el('footGross').textContent = totalFormatted;
+  el('footGrand').textContent = formatPln(res.totalWithPropertyGrosze, lang);
+
+  // Side-by-side 0% vs 2% comparison
+  const cmpZero = evaluatePurchase({ ...c, firstHome: true, coBuyerSharePct: 100 });
+  const cmpTwo = evaluatePurchase({ ...c, firstHome: false });
+  el('cmpZeroVal').textContent = formatPln(cmpZero.totalClosingGrosze, lang);
+  el('cmpTwoVal').textContent = formatPln(cmpTwo.totalClosingGrosze, lang);
+  el('cmpSaveVal').textContent = formatPln(cmpTwo.pcc.pccGrosze - cmpZero.pcc.pccGrosze, lang);
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) {
+    if (el(id)) el(id).setAttribute('aria-label', t[id]);
+  }
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (t[key] !== undefined) node.textContent = t[key];
+  }
+  for (const node of document.querySelectorAll('[data-text-html]')) {
+    const key = node.dataset.textHtml;
+    if (t[key] !== undefined) setFormattedStrong(node, t[key]);
+  }
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'pl-pcc-buy', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  render();
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:pl-pcc-buy:v001:' + langStorageKey, choice);
+    else localStorage.removeItem('archive:pl-pcc-buy:v001:' + langStorageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => {
+  if (!choice) translate();
+});
+
+el('help').onclick = () => dialog.showModal();
+
+// Mobile 2-tab switching
+function setActiveTab(tab) {
+  const isCalc = tab === 'calc';
+  el('tabCalc').setAttribute('aria-selected', String(isCalc));
+  el('tabBreakdown').setAttribute('aria-selected', String(!isCalc));
+  el('panelCalc').classList.toggle('is-active', isCalc);
+  el('panelBreakdown').classList.toggle('is-active', !isCalc);
+}
+
+el('tabCalc').onclick = () => setActiveTab('calc');
+el('tabBreakdown').onclick = () => setActiveTab('breakdown');
+
+// Input handlers (live update)
+function updateState(patch) {
+  state = normalizeConfig({ ...state, ...patch });
+  persistState();
+  render();
+}
+
+el('priceInput').oninput = e => {
+  const grosze = parsePriceToGrosze(e.target.value, 0);
+  updateState({ priceGrosze: grosze });
+};
+el('priceInput').onblur = () => render();
+
+for (const btn of document.querySelectorAll('.preset-btn')) {
+  btn.onclick = () => {
+    const pln = Number(btn.dataset.preset);
+    el('priceInput').value = String(pln);
+    updateState({ priceGrosze: pln * 100 });
+  };
+}
+
+el('pccStandardBtn').onclick = () => updateState({ firstHome: false });
+el('pccFirstHomeBtn').onclick = () => updateState({ firstHome: true });
+
+el('coBuyerShareInput').oninput = e => {
+  const n = Number(e.target.value);
+  if (e.target.value.trim() !== '' && Number.isFinite(n)) updateState({ coBuyerSharePct: n });
+};
+el('coBuyerShareInput').onblur = () => render();
+
+el('finCashBtn').onclick = () => updateState({ hasMortgage: false });
+el('finMortgageBtn').onclick = () => updateState({ hasMortgage: true });
+
+el('propResBtn').onclick = () => updateState({ residentialHalf: true });
+el('propOtherBtn').onclick = () => updateState({ residentialHalf: false });
+
+for (const btn of document.querySelectorAll('.rate-btn')) {
+  btn.onclick = () => updateState({ notaryDiscountPct: Number(btn.dataset.rate) });
+}
+
+el('extractCopiesInput').oninput = e => {
+  const n = Number(e.target.value);
+  if (e.target.value.trim() !== '' && Number.isFinite(n)) updateState({ extractCopies: n });
+};
+el('extractCopiesInput').onblur = () => render();
+
+el('extractPagesInput').oninput = e => {
+  const n = Number(e.target.value);
+  if (e.target.value.trim() !== '' && Number.isFinite(n)) updateState({ extractPages: n });
+};
+el('extractPagesInput').onblur = () => render();
+
+el('kwNotaryCheck').onchange = e => updateState({ includeKwNotaryFee: e.target.checked });
+el('newKwCheck').onchange = e => updateState({ newKw: e.target.checked });
+
+el('loadSampleBtn').onclick = () => {
+  const prev = { ...state };
+  const t = messages[currentLang()];
+  state = normalizeConfig({ pricePln: DEFAULT_PRICE_PLN, firstHome: true, hasMortgage: true });
+  el('priceInput').value = String(DEFAULT_PRICE_PLN);
+  persistState();
+  render();
+  showToast(t.toastSample, 4200, () => {
+    state = prev;
+    el('priceInput').value = String(Math.round(prev.priceGrosze / 100));
+    persistState();
+    render();
+    showToast(messages[currentLang()].toastRestored);
+  });
+};
+
+el('resetBtn').onclick = () => {
+  const prev = { ...state };
+  const t = messages[currentLang()];
+  state = normalizeConfig({ pricePln: DEFAULT_PRICE_PLN, firstHome: false, hasMortgage: true });
+  el('priceInput').value = String(DEFAULT_PRICE_PLN);
+  persistState();
+  render();
+  showToast(t.toastReset, 4200, () => {
+    state = prev;
+    el('priceInput').value = String(Math.round(prev.priceGrosze / 100));
+    persistState();
+    render();
+    showToast(messages[currentLang()].toastRestored);
+  });
+};
+
+function buildPlainSummary() {
+  const lang = currentLang();
+  const t = messages[lang];
+  const res = evaluatePurchase(state);
+  const c = res.config;
+  const pccLabel = c.firstHome ? t.pccFirstHomeBtn : t.pccStandardBtn;
+  const finLabel = c.hasMortgage ? t.finMortgageBtn : t.finCashBtn;
+  return [
+    `${t.appTitle} (${t.regionBadge})`,
+    `${t.priceLabel}: ${formatPln(c.priceGrosze, lang)} | ${pccLabel} | ${finLabel}`,
+    `- ${t.tilePcc}: ${formatPln(res.pcc.pccGrosze, lang)}`,
+    `- ${t.tileNotary}: ${formatPln(res.notary.totalNotaryGrossGrosze, lang)}`,
+    `- ${t.tileCourt}: ${formatPln(res.court.totalCourtAndStampGrosze, lang)}`,
+    `${t.rowTotal}: ${formatPln(res.totalClosingGrosze, lang)} (${formatPct(res.effectiveCostPct, lang)}%)`
+  ].join('\n');
+}
+
+async function copyTextSafe(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+el('copyBtn').onclick = async () => {
+  const t = messages[currentLang()];
+  const ok = await copyTextSafe(buildPlainSummary());
+  showToast(ok ? t.toastCopied : t.toastShareFailed);
+};
+
+el('printBtn').onclick = () => {
+  const t = messages[currentLang()];
+  showToast(t.toastPrint, 2200);
+  if (typeof window.print === 'function') window.print();
+};
+
+el('shareBtn').onclick = async () => {
+  const t = messages[currentLang()];
+  const hash = encodeShareHash(state);
+  const baseUrl = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+  const shareUrl = baseUrl ? baseUrl + hash : '';
+  const summary = buildPlainSummary();
+  const textWithUrl = shareUrl ? `${summary}\n${shareUrl}` : summary;
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share(shareUrl ? { title: t.appTitle, text: summary, url: shareUrl } : { title: t.appTitle, text: summary });
+      showToast(t.toastShared);
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  const ok = await copyTextSafe(textWithUrl);
+  showToast(ok ? t.toastShareCopied : t.toastShareFailed);
+};
+
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'pl-pcc-buy-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
