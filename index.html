@@ -1,22 +1,26 @@
 <!doctype html>
-<html lang="en" data-region="PL">
+<html lang="pl" data-region="PL">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Poland secondary-market property PCC 2% tax (with First Home 0% exemption check), statutory maximum Taksa Notarialna (+23% VAT), and Księga Wieczysta court fees offline calculator.">
+  <meta name="theme-color" content="#b91c1c">
+  <meta name="description" content="Kalkulator podatku PCC 2026 od kupna nieruchomości w Polsce (offline): 2% rynek wtórny, 0% Pierwsze Mieszkanie (Art. 9 pkt 17), 0% rynek pierwotny z VAT (Art. 2 pkt 4), 6% od 6. lokalu (Art. 7a) i 19 zł hipoteka.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PL Property PCC &amp; Notary">
-  <meta property="og:description" content="Calculate Poland secondary market 2% PCC (or 0% First Home exemption), 2026 Taksa Notarialna (+23% VAT), and KW court fees offline.">
-  <title>PL Property PCC &amp; Notary</title>
+  <meta property="og:title" content="Podatek PCC od Nieruchomości 2026 (Polska)">
+  <meta property="og:description" content="Offline kalkulator PCC 2026: 2% rynek wtórny, 0% pierwsze mieszkanie, 0% rynek pierwotny (deweloper), 6% od 6. lokalu i 19 zł za hipotekę.">
+  <title>Podatek PCC od Nieruchomości 2026 (PL)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
@@ -25,330 +29,198 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Przejdź do kalkulatora</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong id="appTitle" data-text="appTitle">PL Property PCC &amp; Notary</strong>
-          <span class="region-badge" data-text="regionBadge" dir="ltr">PL · Poland</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M5.5 17.5V10L12 5.2l6.5 4.8v7.5M9.5 17.5v-4.5h5v4.5" fill="none"></path>
+          </svg>
+          <strong data-text="appName">Podatek PCC Nieruchomości 2026</strong>
         </div>
-        <span class="ver-wrap" dir="ltr">
-          <small id="version"></small>
-          <small class="beta-tag">· Beta</small>
-          <small class="byline">by TaiOne</small>
-        </span>
+        <span class="sub" data-text="appSub">2% Wtórny · 0% Pierwsze / Pierwotny · 6% od 6. lokalu · 19 zł Hipoteka</span>
       </div>
-      <button id="help" type="button" aria-label="Help &amp; Legal Basis" aria-haspopup="dialog">?</button>
+      <div class="top-actions">
+        <label class="sr-only" for="langSelect" data-text="langLabel">Język</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="pl" selected>PL</option>
+          <option value="en">EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="pl-pcc-buy-offline.html" data-text="offlineSave" data-title="offlineTitle">Wersja offline</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">O aplikacji</button>
+      </div>
     </header>
 
-    <aside id="lawExpiryBanner" class="law-banner" role="status" hidden>
-      <svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3L2 20h20L12 3z"/>
-        <path d="M12 9v5"/>
-        <circle cx="12" cy="17.2" r=".8" fill="currentColor"/>
-      </svg>
-      <span data-text="lawExpiryWarn">Notice: Law reference period (2025–2026) has passed review date — verify rates against latest official MF/KAS &amp; Ministry of Justice announcements.</span>
-    </aside>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">Ustawa o PCC 2026 (2% wtórny · 0% Art. 9 pkt 17 &amp; Art. 2 pkt 4 · 6% Art. 7a · 19 zł hipoteka)</span>
+    </div>
 
-    <section id="mobileSummaryBar" class="mobile-summary" aria-live="polite">
-      <div class="ms-top">
-        <span class="ms-label" data-text="heroLabel">Estimated Closing Costs</span>
-        <span id="msStatusPill" class="status-pill">2% PCC applies</span>
-      </div>
-      <div class="ms-mid">
-        <strong id="msTotal" class="num" dir="ltr">0,00 zł</strong>
-        <span id="msPct" class="ms-pct num" dir="ltr">0.00%</span>
-      </div>
-      <div class="ms-sub num" dir="ltr">
-        <span><span data-text="tilePcc">PCC Tax</span>: <strong id="msPcc">0 zł</strong></span>
-        <span><span data-text="tileNotary">Notary + 23% VAT</span>: <strong id="msNotary">0 zł</strong></span>
-        <span><span data-text="tileCourt">Court &amp; KW</span>: <strong id="msCourt">0 zł</strong></span>
-      </div>
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="Podsumowanie PCC">
+      <div class="ms-item"><span data-text="msTotalPcc">PCC razem</span><strong id="msTotalPccVal">10 000 zł</strong></div>
+      <div class="ms-item"><span data-text="msRate">Stawka PCC</span><strong id="msRateVal">2%</strong></div>
+      <div class="ms-item"><span data-text="msMortgage">Hipoteka PCC</span><strong id="msMortgageVal">0 zł</strong></div>
     </section>
 
-    <nav class="tabs" role="tablist" aria-label="Views">
-      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Calculator</button>
-      <button id="tabBreakdown" type="button" role="tab" aria-selected="false" aria-controls="panelBreakdown" data-text="tabBreakdown">Breakdown &amp; Print</button>
-    </nav>
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Parametry zakupu nieruchomości (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Resetuj</button>
+        </div>
 
-    <div class="workspace">
-      <section id="panelCalc" class="panel is-active" aria-labelledby="tabCalc">
-        <div class="card controls-card">
-          <div class="field">
-            <div class="field-head">
-              <label for="priceInput" class="label" data-text="priceLabel">Property market price (PLN)</label>
-              <small id="priceHint" class="hint-inline" data-text="priceHint">Secondary market purchase price per notarial deed</small>
-            </div>
-            <div class="price-box">
-              <input id="priceInput" type="text" inputmode="decimal" autocomplete="off" size="1" value="650000" dir="ltr">
-              <span class="unit-tag" dir="ltr">PLN</span>
-            </div>
-            <div class="preset-row" role="group" aria-label="Preset prices">
-              <button type="button" class="preset-btn num" data-preset="400000" data-text="preset400k">400k</button>
-              <button type="button" class="preset-btn num" data-preset="650000" data-text="preset650k">650k</button>
-              <button type="button" class="preset-btn num" data-preset="900000" data-text="preset900k">900k</button>
-              <button type="button" class="preset-btn num" data-preset="1200000" data-text="preset1m2">1.2M</button>
-              <button type="button" class="preset-btn num" data-preset="2000000" data-text="preset2m">2M</button>
-            </div>
+        <div class="preset-row" role="group" aria-label="Szybkie scenariusze">
+          <button type="button" class="chip" data-preset="secondary500k" data-text="presetSec500k">Wtórny 500 tys.</button>
+          <button type="button" class="chip" data-preset="firstHome650k" data-text="presetFirst650k">Pierwsze 650 tys.</button>
+          <button type="button" class="chip" data-preset="primary700k" data-text="presetPrim700k">Deweloper 700 tys.</button>
+          <button type="button" class="chip" data-preset="bulk6pct400k" data-text="presetBulk400k">6. lokal (6%)</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field field-wide">
+            <label for="propertyValuePln" data-text="lblValue">Wartość rynkowa nieruchomości (PLN)</label>
+            <input id="propertyValuePln" name="propertyValuePln" type="text" inputmode="decimal" autocomplete="off" value="500000.00">
+            <small class="hint" data-text="hintValue">Cena rynkowa w PLN bez spacji (1.00–1000000000.00). Podatek zaokrąglany do pełnych zł (Art. 63 § 1 OP).</small>
           </div>
-
-          <div class="field">
-            <span class="label" data-text="pccStatusLabel">PCC 2% vs First Home 0% Exemption</span>
-            <div class="seg-2" role="group">
-              <button id="pccStandardBtn" type="button" class="seg-btn" aria-pressed="true">
-                <strong data-text="pccStandardBtn">Standard 2% PCC</strong>
-                <small data-text="pccStandardSub">Not my first home</small>
-              </button>
-              <button id="pccFirstHomeBtn" type="button" class="seg-btn" aria-pressed="false">
-                <strong data-text="pccFirstHomeBtn">First Home 0% PCC</strong>
-                <small data-text="pccFirstHomeSub">Art. 9 pt 17 exemption</small>
-              </button>
-            </div>
-            <p class="field-note" data-text="firstHomeCheckNote">Eligibility: never owned a residential unit, house, or co-op ownership right (except ≤50% inherited share).</p>
+          <div class="field field-wide">
+            <label for="market" data-text="lblMarket">Rynek zakupu</label>
+            <select id="market" name="market">
+              <option value="secondary" data-text="optSecondary" selected>Rynek wtórny (2% PCC)</option>
+              <option value="primary" data-text="optPrimary">Rynek pierwotny (0% VAT)</option>
+            </select>
+            <small class="hint" data-text="hintMarket">Zakup od dewelopera z VAT jest zwolniony z PCC (Art. 2 pkt 4), z wyjątkiem 6. i kolejnego lokalu (Art. 7a).</small>
           </div>
-
-          <div class="field">
-            <span class="label" data-text="financingLabel">Financing method</span>
-            <div class="seg-2" role="group">
-              <button id="finCashBtn" type="button" class="seg-btn" aria-pressed="false">
-                <strong data-text="finCashBtn">Cash purchase</strong>
-                <small data-text="finCashSub">Ownership KW entry only</small>
-              </button>
-              <button id="finMortgageBtn" type="button" class="seg-btn" aria-pressed="true">
-                <strong data-text="finMortgageBtn">Mortgage credit</strong>
-                <small data-text="finMortgageSub">+200 zł KW · +19 zł PCC&#8209;3</small>
-              </button>
-            </div>
+          <div class="field field-wide">
+            <label for="isFirstHome" data-text="lblFirstHome">Pierwsze mieszkanie / dom</label>
+            <select id="isFirstHome" name="isFirstHome">
+              <option value="false" data-text="optFirstNo" selected>Nie (standardowy zakup)</option>
+              <option value="true" data-text="optFirstYes">Tak — zwolnienie 0%</option>
+            </select>
+            <small class="hint" data-text="hintFirstHome">Art. 9 pkt 17: 0% PCC dla osoby fizycznej kupującej pierwszą nieruchomość mieszkalną na rynku wtórnym.</small>
           </div>
+          <div class="field field-wide">
+            <label for="isSixthOrMoreBulkUnit" data-text="lblBulk">6. i kolejny lokal (Art. 7a)</label>
+            <select id="isSixthOrMoreBulkUnit" name="isSixthOrMoreBulkUnit">
+              <option value="false" data-text="optBulkNo" selected>Nie (poniżej 6 lokali)</option>
+              <option value="true" data-text="optBulkYes">Tak — dopłata 6% PCC</option>
+            </select>
+            <small class="hint" data-text="hintBulk">Art. 7a: 6% PCC od 6. i kolejnego lokalu mieszkalnego na jednej działce (także z VAT na rynku pierwotnym).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="hasBankMortgage" data-text="lblMortgage">Hipoteka bankowa (PCC-3)</label>
+            <select id="hasBankMortgage" name="hasBankMortgage">
+              <option value="false" data-text="optMortNo" selected>Zakup za gotówkę (0 zł)</option>
+              <option value="true" data-text="optMortYes">Kredyt hipoteczny (+19 zł)</option>
+            </select>
+            <small class="hint" data-text="hintMortgage">Art. 7 ust. 1 pkt 7 lit. b: stały podatek 19 zł od ustanowienia hipoteki na zabezpieczenie wierzytelności nieustalonej.</small>
+          </div>
+        </div>
 
-          <details id="advancedBox" class="adv-details">
-            <summary data-text="advancedSummary">Notary &amp; KW Options (Optional · 2026 Rates)</summary>
-            <div class="adv-body">
-              <div id="coBuyerField" class="field" hidden>
-                <div class="field-head">
-                  <label for="coBuyerShareInput" class="label" data-text="coBuyerShareLabel">First-home exempt buyer share (%)</label>
-                  <small class="hint-inline" data-text="coBuyerShareHint">100% if all buyers qualify; e.g. 50% if one co-buyer owned property before.</small>
-                </div>
-                <div class="price-box">
-                  <input id="coBuyerShareInput" type="number" inputmode="numeric" min="1" max="100" step="1" size="1" value="100" dir="ltr">
-                  <span class="unit-tag" dir="ltr">%</span>
-                </div>
-              </div>
-
-              <div class="field">
-                <span class="label" data-text="propTypeLabel">Property type (Taksa § 6)</span>
-                <div class="seg-2" role="group">
-                  <button id="propResBtn" type="button" class="seg-btn compact" aria-pressed="true" data-text="propResBtn">Residential (1/2 max rate)</button>
-                  <button id="propOtherBtn" type="button" class="seg-btn compact" aria-pressed="false" data-text="propOtherBtn">Land / Commercial (100%)</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <span class="label" data-text="notaryRateLabel">Notary fee vs statutory max</span>
-                <div class="seg-3" role="group">
-                  <button type="button" class="rate-btn num" data-rate="100" aria-pressed="true" data-text="notaryRate100">100% Max</button>
-                  <button type="button" class="rate-btn num" data-rate="75" aria-pressed="false" data-text="notaryRate75">75%</button>
-                  <button type="button" class="rate-btn num" data-rate="50" aria-pressed="false" data-text="notaryRate50">50%</button>
-                </div>
-              </div>
-
-              <div class="grid-2-inputs">
-                <label class="field">
-                  <span class="label" data-text="extractCopiesLabel">Extracts (wypisy) copies</span>
-                  <input id="extractCopiesInput" type="number" inputmode="numeric" min="0" max="15" step="1" size="1" value="3" dir="ltr">
-                </label>
-                <label class="field">
-                  <span class="label" data-text="extractPagesLabel">Pages per extract</span>
-                  <input id="extractPagesInput" type="number" inputmode="numeric" min="1" max="50" step="1" size="1" value="6" dir="ltr">
-                </label>
-              </div>
-
-              <label class="check-row">
-                <input id="kwNotaryCheck" type="checkbox" checked>
-                <span data-text="kwNotaryCheck">Include notary KW filing fee (§ 15c: 300 zł + 23% VAT)</span>
-              </label>
-
-              <label class="check-row">
-                <input id="newKwCheck" type="checkbox">
-                <span data-text="newKwCheck">Establish new Księga Wieczysta (+100 zł court fee)</span>
-              </label>
-            </div>
-          </details>
-
-          <div class="calc-footer-actions">
-            <button id="loadSampleBtn" type="button" class="btn-ghost" data-text="loadSampleBtn">Sample 650k</button>
-            <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset</button>
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Zapisuj w tej przeglądarce</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Wyczyść zapisane</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Potwierdź?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Anuluj</button>
           </div>
         </div>
       </section>
 
-      <section id="panelBreakdown" class="panel" aria-labelledby="tabBreakdown">
-        <div class="print-only-header">
-          <h1 data-text="printHeaderTitle">Poland Secondary-Market Closing Cost Estimate</h1>
-          <p id="printHeaderMeta"></p>
-        </div>
-
-        <div class="card hero-card" aria-live="polite">
-          <div class="hero-head">
-            <span class="label" data-text="heroLabel">Estimated Closing Costs</span>
-            <span id="statusBadge" class="status-pill">2% PCC applies</span>
-          </div>
-          <div class="hero-metric">
-            <output id="heroTotal" dir="ltr">0,00 zł</output>
-            <span id="heroPct" class="hero-pct num" dir="ltr">0.00% of price</span>
-          </div>
-          <p id="heroSub" class="hero-sub num"></p>
-
-          <div class="summary-tiles">
-            <div class="tile">
-              <span data-text="tilePcc">PCC Tax</span>
-              <strong id="tilePccVal" class="num" dir="ltr">0,00 zł</strong>
-            </div>
-            <div class="tile">
-              <span data-text="tileNotary">Notary + 23% VAT</span>
-              <strong id="tileNotaryVal" class="num" dir="ltr">0,00 zł</strong>
-            </div>
-            <div class="tile">
-              <span data-text="tileCourt">Court &amp; KW</span>
-              <strong id="tileCourtVal" class="num" dir="ltr">0,00 zł</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="card breakdown-card">
-          <h2 class="card-title" data-text="bdTitle">Itemized Cost Breakdown</h2>
-          <div class="table-wrap">
-            <table class="bd-table">
-              <thead>
-                <tr>
-                  <th data-text="bdColItem">Cost item</th>
-                  <th class="num" data-text="bdColNet">Net / Base</th>
-                  <th class="num" data-text="bdColVat">23% VAT</th>
-                  <th class="num" data-text="bdColGross">Payable</th>
-                </tr>
-              </thead>
-              <tbody id="breakdownBody" class="num"></tbody>
-              <tfoot class="num">
-                <tr class="total-row">
-                  <th data-text="rowTotal">Total Closing Costs</th>
-                  <td id="footNet" dir="ltr">0,00 zł</td>
-                  <td id="footVat" dir="ltr">0,00 zł</td>
-                  <td id="footGross" dir="ltr">0,00 zł</td>
-                </tr>
-                <tr class="grand-row">
-                  <th colspan="3" data-text="rowGrandTotal">Total Purchase + Closing Costs</th>
-                  <td id="footGrand" dir="ltr">0,00 zł</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-
-          <div class="compare-box">
-            <span class="compare-title" data-text="compareTitle">First Home 0% vs Standard 2% Comparison</span>
-            <div class="compare-grid num">
-              <div>
-                <small data-text="compareWith0">With First Home 0%</small>
-                <strong id="cmpZeroVal" dir="ltr">0,00 zł</strong>
-              </div>
-              <div>
-                <small data-text="compareWith2">With Standard 2%</small>
-                <strong id="cmpTwoVal" dir="ltr">0,00 zł</strong>
-              </div>
-              <div class="cmp-save">
-                <small data-text="compareDiff">Savings on PCC</small>
-                <strong id="cmpSaveVal" dir="ltr">0,00 zł</strong>
-              </div>
-            </div>
-          </div>
-
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Wynik podatku PCC (2026)</h2>
           <div class="action-row">
-            <button id="shareBtn" type="button" class="btn-primary" data-role="share">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="18" cy="5" r="3"/>
-                <circle cx="6" cy="12" r="3"/>
-                <circle cx="18" cy="19" r="3"/>
-                <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
-              </svg>
-              <span data-text="shareBtn">Share</span>
-            </button>
-            <button id="copyBtn" type="button" class="btn-secondary">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="9" y="9" width="11" height="11" rx="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              <span data-text="copySummary">Copy</span>
-            </button>
-            <button id="printBtn" type="button" class="btn-secondary">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 9V2h12v7"/>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                <rect x="6" y="14" width="12" height="8"/>
-              </svg>
-              <span data-text="printPdf">Print / A4</span>
-            </button>
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Kopiuj</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Eksport CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Udostępnij</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Drukuj A4</button>
           </div>
+        </div>
 
-          <p id="disclaimerMain" class="disclaimer" data-text="disclaimerMain"></p>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiTotalPcc">Łączny podatek PCC</span>
+            <strong id="kpiTotalPccVal" class="kpi-value">10 000 zł</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiRate">Stawka PCC nieruchomości</span>
+            <strong id="kpiRateVal" class="kpi-value">2%</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiVsStd">Różnica vs standard 2%</span>
+            <strong id="kpiVsStdVal" class="kpi-value">0 zł</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiOutlay">Cena + podatek PCC</span>
+            <strong id="kpiOutlayVal" class="kpi-value">510 000,00 zł</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Szczegółowe wyliczenie PCC 2026</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowBaseValue">Wartość rynkowa nieruchomości</dt><dd id="rowBaseValueVal">—</dd></div>
+            <div><dt data-text="rowPccRate">Zastosowana stawka PCC</dt><dd id="rowPccRateVal">—</dd></div>
+            <div><dt data-text="rowPropPcc">PCC od umowy sprzedaży (pełne zł)</dt><dd id="rowPropPccVal">—</dd></div>
+            <div><dt data-text="rowMortPcc">PCC od ustanowienia hipoteki</dt><dd id="rowMortPccVal">—</dd></div>
+            <div><dt data-text="rowTotalPcc">Łączny podatek PCC do zapłaty</dt><dd id="rowTotalPccVal">—</dd></div>
+            <div><dt data-text="rowStdRef">Punkt odniesienia (standard 2%)</dt><dd id="rowStdRefVal">—</dd></div>
+            <div><dt data-text="rowSavings">Oszczędność ze zwolnienia 0%</dt><dd id="rowSavingsVal">—</dd></div>
+            <div><dt data-text="rowSurcharge">Dopłata za 6. i kolejny lokal (+4%)</dt><dd id="rowSurchargeVal">—</dd></div>
+            <div><dt data-text="rowEffRate">Efektywny udział PCC w cenie</dt><dd id="rowEffRateVal">—</dd></div>
+            <div><dt data-text="rowOutlay">Łącznie (cena + PCC)</dt><dd id="rowOutlayVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Schowek zablokowany — zaznacz i skopiuj tekst poniżej:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Zamknij</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
         </div>
       </section>
     </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Podstawa prawna (2026) i zakres obliczeń</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20000860959" target="_blank" rel="noopener noreferrer">ISAP / Sejm RP — Ustawa z dnia 9 września 2000 r. o podatku od czynności cywilnoprawnych (Art. 2 pkt 4, Art. 7, Art. 7a, Art. 9 pkt 17)</a></li>
+        <li><a href="https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/" target="_blank" rel="noopener noreferrer">Podatki.gov.pl (Ministerstwo Finansów) — Rozliczenie podatku PCC od kupna nieruchomości (2%, 0%, 6%, hipoteka 19 zł)</a></li>
+      </ul>
+    </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog" class="dialog-head">
-      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">O aplikacji</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Zamknij</button>
     </div>
-
-    <section class="help-section">
-      <h3 data-text="guideTitle">Poland Secondary Market Legal Basis (2025–2026)</h3>
-      <p data-text-html="guideSec1"></p>
-      <p data-text-html="guideSec2"></p>
-      <p data-text-html="guideSec3"></p>
-      <p class="disclaimer" data-text="disclaimerMain"></p>
-    </section>
-
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>pl-pcc-buy-2026</code> · <span id="activeVersion">v003</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="pl-pcc-buy.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatyczne aktualizacje online</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Sprawdź aktualizacje</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pl-pcc-buy&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

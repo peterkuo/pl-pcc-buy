@@ -1,0 +1,64 @@
+{
+  "version": "1.2.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "PL-PCC-VALUE: Strict positive PLN property market value parser (1.00..1000000000.00, 2 decimal places / grosze, ungrouped, unsigned)",
+      "regional": true
+    },
+    "propertyValueField": {
+      "kind": "field",
+      "basis": "Property market value in PLN (1.00..1000000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "marketField": {
+      "kind": "field",
+      "basis": "Market enum (secondary / primary)",
+      "regional": true
+    },
+    "isFirstHomeField": {
+      "kind": "field",
+      "basis": "First residential property boolean enum (false / true)",
+      "regional": true
+    },
+    "isBulkField": {
+      "kind": "field",
+      "basis": "6th+ bulk residential unit boolean enum (false / true)",
+      "regional": true
+    },
+    "hasMortgageField": {
+      "kind": "field",
+      "basis": "Bank mortgage establishment boolean enum (false / true)",
+      "regional": true
+    },
+    "ordynacja2PctHalfUp": {
+      "kind": "boundary",
+      "basis": "Art. 63 § 1 Ordynacja podatkowa full-PLN HALF_UP rounding at 2%: 500,024.99*2%=10,000.4998->10,000; 500,025.00*2%=10,000.50->10,001",
+      "regional": true
+    },
+    "min2PctTaxThreshold": {
+      "kind": "boundary",
+      "basis": "Minimum value yielding 1 PLN PCC at 2%: 24.99*2%=0.4998->0 PLN; 25.00*2%=0.50->1 PLN",
+      "regional": true
+    }
+  }
+}

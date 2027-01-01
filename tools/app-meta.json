@@ -1,0 +1,68 @@
+{
+  "slug": "pl-pcc-buy",
+  "region": "PL",
+  "modelFamily": "M11",
+  "defaultLang": "pl",
+  "themeColor": "#b91c1c",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "PL Property PCC Tax 2026 (Poland)",
+  "displayNameZh": "波蘭買房 PCC 稅 2026（2% / 首購 0% / 6%）（波蘭）",
+  "shortName": "PL Property PCC 2026",
+  "descriptionEn": "Calculate 2026 Poland real estate PCC purchase tax offline: 2% secondary market, 0% First Home (Art. 9 pkt 17), 0% primary developer VAT-subject (Art. 2 pkt 4), 6% 6th+ bulk unit surcharge (Art. 7a), and PLN 19 bank mortgage PCC.",
+  "langs": ["pl", "en", "zh-TW"],
+  "presets": {
+    "secondary500k": {
+      "propertyValuePln": "500000.00",
+      "market": "secondary",
+      "isFirstHome": "false",
+      "isSixthOrMoreBulkUnit": "false",
+      "hasBankMortgage": "false"
+    },
+    "firstHome650k": {
+      "propertyValuePln": "650000.00",
+      "market": "secondary",
+      "isFirstHome": "true",
+      "isSixthOrMoreBulkUnit": "false",
+      "hasBankMortgage": "true"
+    },
+    "primary700k": {
+      "propertyValuePln": "700000.00",
+      "market": "primary",
+      "isFirstHome": "false",
+      "isSixthOrMoreBulkUnit": "false",
+      "hasBankMortgage": "false"
+    },
+    "bulk6pct400k": {
+      "propertyValuePln": "400000.00",
+      "market": "secondary",
+      "isFirstHome": "false",
+      "isSixthOrMoreBulkUnit": "true",
+      "hasBankMortgage": "false"
+    }
+  },
+  "directoryNames": {
+    "en": "PL Property PCC & Notary (Poland)",
+    "zh-TW": "波蘭二手房 PCC 2% 與公證費（波蘭）",
+    "zh-CN": "波兰二手房 PCC 2% 与公证费（波兰）",
+    "ja": "ポーランド中古不動産PCC・公証費用（ポーランド）",
+    "ko": "폴란드 중고 주택 PCC·공증비 계산기(폴란드)",
+    "es": "Impuesto PCC y notaría en Polonia (Polonia)",
+    "pt": "Imposto PCC e cartório na Polônia (Polônia)",
+    "fr": "Taxe PCC et notaire en Pologne (Pologne)",
+    "de": "Polen Immobilien-PCC & Notar (Polen)",
+    "it": "Imposta PCC e notaio in Polonia (Polonia)",
+    "ru": "Налог PCC и нотариус в Польше (Польша)",
+    "tr": "Polonya Konut PCC ve Noter Hesaplayıcı (Polonya)",
+    "ar": "ضريبة العقار PCC وكاتب العدل في بولندا (بولندا)",
+    "hi": "पोलैंड संपत्ति PCC व नोटरी कैलकुलेटर (पोलैंड)",
+    "bn": "পোল্যান্ড সম্পত্তি PCC ও নোটারি হিসাব (পোলैंड)",
+    "id": "Pajak Properti PCC & Notaris Polandia (Polandia)",
+    "vi": "Thuế PCC & công chứng nhà Ba Lan (Ba Lan)",
+    "th": "คำนวณภาษี PCC และโนตารีโปแลนด์ (โปแลนด์)"
+  },
+  "lawScopeZh": "波蘭 2026 不動產 PCC 買賣稅（二手房標準 2%、首購 Pierwsze Mieszkanie 0% Art. 9 pkt 17、建商一手房 VAT 課稅 0% Art. 2 pkt 4、同地段第 6 戶起大宗購屋 6% Art. 7a、銀行房貸抵押設定 19 PLN 固定稅 Art. 7 ust. 1 pkt 7）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "波蘭 2026 購屋 PCC 稅（2% / 0% 首購 / 0% 一手房 / 6% 第6戶起 + 19 PLN 房貸 PCC）即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（PCC 稅總額、適用稅率、購屋含稅總額）與完整明細",
+  "phoneReasonZh": "行動裝置快速查核波蘭買房 PCC 稅率（2%／0%／6%）與 19 PLN 房貸設定稅",
+  "desktopReasonZh": "桌面瀏覽器核對 2026 波蘭 PCC 法定條文、免稅節省／大宗加徵差額與 A4 列印存檔"
+}

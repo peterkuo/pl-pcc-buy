@@ -1,0 +1,1129 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "pl-pcc-buy",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": null,
+      "grouped": [
+        "500,000.00",
+        null
+      ],
+      "min": "100",
+      "max": "100000000000",
+      "extra": [
+        [
+          "500000",
+          50000000
+        ],
+        [
+          "500000.00",
+          50000000
+        ],
+        [
+          "650000.00",
+          65000000
+        ],
+        [
+          "1234567.89",
+          123456789
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "500000.123",
+          null
+        ]
+      ],
+      "basis": "PL-PCC-VALUE: Strict positive PLN property market value parser (1.00..1000000000.00, 2 decimal places / grosze, ungrouped, unsigned)"
+    },
+    "fields": {
+      "propertyValueField": {
+        "field": "propertyValuePln",
+        "outputId": "propertyPccPln",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "500000.00",
+          10000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "1000000000.01",
+            null
+          ],
+          [
+            "500,000.00",
+            null
+          ],
+          [
+            "500000.123",
+            null
+          ]
+        ],
+        "basis": "Property market value in PLN (1.00..1000000000.00, ungrouped, <=2dp)"
+      },
+      "marketField": {
+        "field": "market",
+        "outputId": "pccRatePct",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "primary",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "developer",
+            null
+          ],
+          [
+            "auction",
+            null
+          ]
+        ],
+        "basis": "Market enum (secondary / primary)"
+      },
+      "isFirstHomeField": {
+        "field": "isFirstHome",
+        "outputId": "pccRatePct",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "true",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "1",
+            null
+          ]
+        ],
+        "basis": "First residential property boolean enum (false / true)"
+      },
+      "isBulkField": {
+        "field": "isSixthOrMoreBulkUnit",
+        "outputId": "pccRatePct",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "true",
+          6
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "6",
+            null
+          ]
+        ],
+        "basis": "6th+ bulk residential unit boolean enum (false / true)"
+      },
+      "hasMortgageField": {
+        "field": "hasBankMortgage",
+        "outputId": "mortgagePccPln",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "true",
+          19
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "19",
+            null
+          ]
+        ],
+        "basis": "Bank mortgage establishment boolean enum (false / true)"
+      }
+    },
+    "boundaries": {
+      "ordynacja2PctHalfUp": {
+        "field": "propertyValuePln",
+        "outputId": "propertyPccPln",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "500024.99",
+          10000
+        ],
+        "at": [
+          "500025.00",
+          10001
+        ],
+        "after": [
+          "500025.01",
+          10001
+        ],
+        "basis": "Art. 63 § 1 Ordynacja podatkowa full-PLN HALF_UP rounding at 2%: 500,024.99*2%=10,000.4998->10,000; 500,025.00*2%=10,000.50->10,001"
+      },
+      "min2PctTaxThreshold": {
+        "field": "propertyValuePln",
+        "outputId": "propertyPccPln",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "24.99",
+          0
+        ],
+        "at": [
+          "25.00",
+          1
+        ],
+        "after": [
+          "25.01",
+          1
+        ],
+        "basis": "Minimum value yielding 1 PLN PCC at 2%: 24.99*2%=0.4998->0 PLN; 25.00*2%=0.50->1 PLN"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "500000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "pccRatePct": 2,
+        "propertyPccPln": 10000,
+        "mortgagePccPln": 0,
+        "totalPccPln": 10000,
+        "standardSecondaryPccPln": 10000,
+        "pccSavingsPln": 0,
+        "bulkSurchargePln": 0,
+        "totalOutlayGrosze": 51000000,
+        "effectivePccBps": 200,
+        "isExemptRate": false,
+        "isBulkSurchargeApplied": false
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Secondary standard PLN 500,000 cash -> 2% = PLN 10,000 — 500,000 * 2% = 10,000 PLN; no mortgage"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "650000.00",
+        "market": "secondary",
+        "isFirstHome": "true",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "pccRatePct": 0,
+        "propertyPccPln": 0,
+        "mortgagePccPln": 0,
+        "totalPccPln": 0,
+        "standardSecondaryPccPln": 13000,
+        "pccSavingsPln": 13000,
+        "bulkSurchargePln": 0,
+        "totalOutlayGrosze": 65000000,
+        "effectivePccBps": 0,
+        "isExemptRate": true,
+        "isBulkSurchargeApplied": false
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Secondary first home PLN 650,000 -> 0% = PLN 0 — Art. 9 pkt 17 first-home exemption: 0% PCC, saves 13,000 PLN"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "700000.00",
+        "market": "primary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "pccRatePct": 0,
+        "propertyPccPln": 0,
+        "mortgagePccPln": 0,
+        "totalPccPln": 0,
+        "standardSecondaryPccPln": 14000,
+        "pccSavingsPln": 14000,
+        "bulkSurchargePln": 0,
+        "totalOutlayGrosze": 70000000,
+        "effectivePccBps": 0,
+        "isExemptRate": true,
+        "isBulkSurchargeApplied": false
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Primary market developer PLN 700,000 -> 0% = PLN 0 — Art. 2 pkt 4 VAT-taxed developer sale: 0% PCC"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "1200000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "pccRatePct": 2,
+        "propertyPccPln": 24000,
+        "mortgagePccPln": 19,
+        "totalPccPln": 24019,
+        "standardSecondaryPccPln": 24000,
+        "pccSavingsPln": 0,
+        "bulkSurchargePln": 0,
+        "totalOutlayGrosze": 122401900,
+        "effectivePccBps": 200,
+        "isExemptRate": false,
+        "isBulkSurchargeApplied": false
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Secondary PLN 1,200,000 + bank mortgage -> 24,000 + 19 = PLN 24,019 — 1,200,000 * 2% = 24,000 + 19 mortgage PCC = 24,019 PLN"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "400000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "pccRatePct": 6,
+        "propertyPccPln": 24000,
+        "mortgagePccPln": 0,
+        "totalPccPln": 24000,
+        "standardSecondaryPccPln": 8000,
+        "pccSavingsPln": 0,
+        "bulkSurchargePln": 16000,
+        "totalOutlayGrosze": 42400000,
+        "effectivePccBps": 600,
+        "isExemptRate": false,
+        "isBulkSurchargeApplied": true
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: 6th+ bulk residential unit PLN 400,000 -> 6% = PLN 24,000 — Art. 7a 6% surcharge on 6th+ unit: 400,000 * 6% = 24,000 PLN (+16,000 vs 2%)"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "650000.00",
+        "market": "secondary",
+        "isFirstHome": "true",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "pccRatePct": 0,
+        "propertyPccPln": 0,
+        "mortgagePccPln": 19,
+        "totalPccPln": 19,
+        "pccSavingsPln": 13000,
+        "totalOutlayGrosze": 65001900,
+        "isExemptRate": true
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Secondary first home PLN 650,000 + bank mortgage -> 0 + 19 = PLN 19 — First-home exempts 2% property PCC, mortgage PCC remains 19 PLN"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "700000.00",
+        "market": "primary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "pccRatePct": 0,
+        "propertyPccPln": 0,
+        "mortgagePccPln": 19,
+        "totalPccPln": 19,
+        "pccSavingsPln": 14000,
+        "totalOutlayGrosze": 70001900,
+        "isExemptRate": true
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Primary developer PLN 700,000 + bank mortgage -> 0 + 19 = PLN 19 — Primary developer exempts property PCC, mortgage PCC remains 19 PLN"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "400000.00",
+        "market": "primary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "pccRatePct": 6,
+        "propertyPccPln": 24000,
+        "mortgagePccPln": 0,
+        "totalPccPln": 24000,
+        "bulkSurchargePln": 16000,
+        "isExemptRate": false,
+        "isBulkSurchargeApplied": true
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Primary developer 6th+ bulk unit PLN 400,000 -> Art. 7a 6% overrides VAT 0% — Art. 7a 6% applies even on primary-market developer bulk purchases"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "400000.00",
+        "market": "primary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "pccRatePct": 6,
+        "propertyPccPln": 24000,
+        "mortgagePccPln": 19,
+        "totalPccPln": 24019,
+        "totalOutlayGrosze": 42401900
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Primary developer 6th+ bulk unit PLN 400,000 + bank mortgage -> 24,019 — 6% bulk = 24,000 + 19 mortgage = 24,019 PLN"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "500000.00",
+        "market": "secondary",
+        "isFirstHome": "true",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "pccRatePct": 6,
+        "propertyPccPln": 30000,
+        "totalPccPln": 30000,
+        "bulkSurchargePln": 20000,
+        "isExemptRate": false,
+        "isBulkSurchargeApplied": true
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Bulk 6th+ flag takes precedence over first-home flag on PLN 500,000 — Per LAW-SPEC 3.3 priority, isSixthOrMoreBulkUnit -> 6% = 30,000 PLN"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "500000.00",
+        "market": "primary",
+        "isFirstHome": "true",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "pccRatePct": 0,
+        "propertyPccPln": 0,
+        "totalPccPln": 0,
+        "pccSavingsPln": 10000,
+        "isExemptRate": true
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Primary developer + first-home both true on PLN 500,000 -> 0% — Both primary and first-home yield 0% PCC"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "500024.99",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 10000,
+        "totalPccPln": 10000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Rounding boundary 2% below 0.50 gr: PLN 500,024.99 -> 10,000 — 500,024.99 * 2% = 10,000.4998 -> rounds to 10,000 PLN"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "500025.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 10001,
+        "totalPccPln": 10001
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Rounding boundary 2% exact 0.50 gr: PLN 500,025.00 -> 10,001 — 500,025.00 * 2% = 10,000.50 -> HALF_UP rounds to 10,001 PLN"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "500025.01",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 10001,
+        "totalPccPln": 10001
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Rounding boundary 2% above 0.50 gr: PLN 500,025.01 -> 10,001 — 500,025.01 * 2% = 10,000.5002 -> rounds to 10,001 PLN"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "100008.33",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 6000,
+        "totalPccPln": 6000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Rounding boundary 6% below 0.50 gr: PLN 100,008.33 -> 6,000 — 100,008.33 * 6% = 6,000.4998 -> rounds to 6,000 PLN"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "100008.34",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 6001,
+        "totalPccPln": 6001
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Rounding boundary 6% above 0.50 gr: PLN 100,008.34 -> 6,001 — 100,008.34 * 6% = 6,000.5004 -> rounds to 6,001 PLN"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "100025.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 6002,
+        "standardSecondaryPccPln": 2001,
+        "bulkSurchargePln": 4001,
+        "totalPccPln": 6002
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Rounding boundary 6% exact 0.50 gr: PLN 100,025.00 -> 6,002 — 100,025*6%=6,001.5->6,002; 2%=2,000.5->2,001; diff=4,001"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "1.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 0,
+        "totalPccPln": 0,
+        "effectivePccBps": 0
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Minimum valid property value PLN 1.00 secondary -> 0 PLN — 1.00 * 2% = 0.02 -> rounds to 0 PLN"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "24.99",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 0,
+        "totalPccPln": 0
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Threshold below 1 PLN tax at 2%: PLN 24.99 -> 0 PLN — 24.99 * 2% = 0.4998 -> 0 PLN"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "25.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 1,
+        "totalPccPln": 1,
+        "totalOutlayGrosze": 2600,
+        "effectivePccBps": 400
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Threshold at 1 PLN tax at 2%: PLN 25.00 -> 1 PLN — 25.00 * 2% = 0.50 -> HALF_UP = 1 PLN"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "8.33",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 0,
+        "totalPccPln": 0
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Threshold below 1 PLN tax at 6%: PLN 8.33 -> 0 PLN — 8.33 * 6% = 0.4998 -> 0 PLN"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "8.34",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 1,
+        "totalPccPln": 1
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Threshold at 1 PLN tax at 6%: PLN 8.34 -> 1 PLN — 8.34 * 6% = 0.5004 -> 1 PLN"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "100000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 2000,
+        "totalPccPln": 2000,
+        "effectivePccBps": 200
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Small studio PLN 100,000 secondary cash -> 2,000 PLN — 100,000 * 2% = 2,000 PLN"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "100000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "propertyPccPln": 2000,
+        "mortgagePccPln": 19,
+        "totalPccPln": 2019,
+        "effectivePccBps": 202
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Small studio PLN 100,000 secondary + mortgage -> 2,019 PLN — 2,000 + 19 = 2,019 PLN (2.019% -> 202 bps)"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "250000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 5000,
+        "totalPccPln": 5000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Regional flat PLN 250,000 secondary cash -> 5,000 PLN — 250,000 * 2% = 5,000 PLN"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "350000.00",
+        "market": "secondary",
+        "isFirstHome": "true",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 0,
+        "totalPccPln": 0,
+        "pccSavingsPln": 7000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Regional flat PLN 350,000 first home cash -> 0 PLN (saves 7,000) — First home saves 7,000 PLN"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "850000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "propertyPccPln": 17000,
+        "mortgagePccPln": 19,
+        "totalPccPln": 17019
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Warsaw 2-bed PLN 850,000 secondary + mortgage -> 17,019 PLN — 850,000 * 2% = 17,000 + 19 = 17,019 PLN"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "999999.99",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 20000,
+        "totalPccPln": 20000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Just under 1M: PLN 999,999.99 secondary cash -> 20,000 PLN — 999,999.99 * 2% = 19,999.9998 -> rounds to 20,000 PLN"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "1500000.00",
+        "market": "primary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "propertyPccPln": 0,
+        "mortgagePccPln": 19,
+        "totalPccPln": 19,
+        "pccSavingsPln": 30000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Primary developer house PLN 1,500,000 + mortgage -> 19 PLN — Primary 0% + 19 PLN mortgage"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "2000000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 40000,
+        "totalPccPln": 40000,
+        "totalOutlayGrosze": 204000000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Luxury house PLN 2,000,000 secondary cash -> 40,000 PLN — 2,000,000 * 2% = 40,000 PLN"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "2000000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "propertyPccPln": 120000,
+        "mortgagePccPln": 19,
+        "totalPccPln": 120019,
+        "standardSecondaryPccPln": 40000,
+        "bulkSurchargePln": 80000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Bulk 6th+ unit PLN 2,000,000 + mortgage -> 120,019 PLN — 2M * 6% = 120,000 + 19 = 120,019 PLN"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "5000000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 300000,
+        "totalPccPln": 300000,
+        "bulkSurchargePln": 200000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Bulk 6th+ portfolio unit PLN 5,000,000 cash -> 300,000 PLN — 5M * 6% = 300,000 PLN (+200,000 surcharge)"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "1234567.89",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "false",
+        "hasBankMortgage": "true"
+      },
+      "expected": {
+        "propertyPccPln": 24691,
+        "mortgagePccPln": 19,
+        "totalPccPln": 24710
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "Odd grosze PLN 1,234,567.89 secondary + mortgage -> 24,710 PLN — 1,234,567.89 * 2% = 24,691.3578 -> 24,691 + 19 = 24,710 PLN"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "pl-pcc-buy-2026",
+      "input": {
+        "propertyValuePln": "100000000.00",
+        "market": "secondary",
+        "isFirstHome": "false",
+        "isSixthOrMoreBulkUnit": "true",
+        "hasBankMortgage": "false"
+      },
+      "expected": {
+        "propertyPccPln": 6000000,
+        "totalPccPln": 6000000,
+        "standardSecondaryPccPln": 2000000,
+        "bulkSurchargePln": 4000000
+      },
+      "sourceRefs": [
+        "https://www.podatki.gov.pl/pcc-sd/rozliczenie-podatku-pcc-od-kupna-nieruchomosci/"
+      ],
+      "derivation": [
+        "High-value PLN 100,000,000 bulk 6% -> 6,000,000 PLN — 100M * 6% = 6,000,000 PLN (BigInt overflow-safe)"
+      ]
+    }
+  ]
+}

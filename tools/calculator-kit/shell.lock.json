@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "pl-pcc-buy",
+  "defaultLang": "pl",
+  "accent": "#b91c1c",
+  "accentSoft": "#fef2f2",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "2898319c5f3d6d3218c8d2fb2d2f72629ffd3e73676e44bbfd79d6ff3d4eabb9",
+    "site.js": "8b6df97654cc3d3646238c14927bdc2dfdfcfac163d3763326db99d0c5945cb1",
+    "download.js": "02d4bb137101d6be8577395da556ef02a70c42c1443402135a7e1ea1576848c3",
+    "style.css": "5a6c8a1730b69ee704306ce666df4b452930e2cb09b3f3e3f8326e9b115a6dbf"
+  }
+}

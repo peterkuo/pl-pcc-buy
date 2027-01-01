@@ -7,7 +7,7 @@
 - **Active Law Window**: `2026-01-01` to `2026-12-31`
 - **Review Due (`reviewDue`)**: `2027-01-15`
 - **Currency & Rounding**: PLN (zł); tax rounded to full PLN (`Math.round`).
-- **R0 Status**: `DRAFT`
+- **R0 Status**: `R0-VERIFIED`
 
 ## 2. Official Primary Sources
 | ID | Authority | Document / Page | Official URL |
@@ -52,9 +52,10 @@ totalPccPln = propertyPccPln + mortgagePccPln
 5. **Case 5 (6th residential unit bulk PLN 400,000 -> 6% = PLN 24,000)**: `propertyValuePln=400000, isSixthOrMoreBulkUnit=true, propertyPccPln=24000, totalPccPln=24000` (S1, S2).
 
 ## 5. Uncertainties & Open Questions
-- **Runtime Audit (`MISMATCH`, `MED`)**: Secondary `2%` (`10000`), first-home `0%` (`0`), and mortgage `19 PLN` (`24019`) match Spot Checks 1, 2, 4, but `calc.js`/UI lack primary-market `0%` (Spot Check 3) and `6%` Art. 7a 6th+ bulk unit surcharge (Spot Check 5 returns `8000` instead of `24000`).
+- None.
 
 ## 6. Change Verification Gate Log
 | Date | Verified By | Status | Summary | Sources Checked |
 |---|---|---|---|---|
 | 2026-12-31 | codex-law-backfill | `implementation-bug` | Independent R0 audit found secondary 2%, first-home 0%, and mortgage PLN 19 match, but `calc.js` omits primary-market 0% (Case 3) and 6% Art. 7a bulk surcharge (Case 5). | S1, S2 |
+| 2027-01-01 | pl-pcc-buy-v12-upgrade | `verified-enacted-in-force` | Fixed primary-market 0% (Case 3) and 6% Art. 7a bulk surcharge (Case 5) in single-source `calculator-kit v1.2` descriptor engine; verified all 5 spot checks + 34 independent Oracles. | S1, S2 |
